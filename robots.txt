@@ -1,5 +1,3 @@
 User-agent: *
 Allow: /
-Disallow: /attorneys/
-Disallow: /es/attorneys/
 Sitemap: https://necollision.com/sitemap.xml
