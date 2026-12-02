@@ -785,11 +785,11 @@ def drivers(lang):
             ("We repair your car", "Collision repair, computerized paint matching and frame work at our shop."),
             ("You pick up your car", "We hand you the keys."),
         ]
-        run_h, run_ey = "If the insurance process feels confusing", "You are allowed to choose"
+        run_h, run_ey = "Questions that come up, and what to know.", "You are allowed to choose"
         rows = [
-            ("After the crash", "What can come up", "Use our shop. Or send photos through CarWise.", "What to know", "In Connecticut you choose the licensed repair shop. Your insurance company cannot require a specific shop."),
-            ("The estimate", "What can come up", "An estimate written from photos.", "What to know", "Photos only show what a camera sees. If more damage turns up at the shop, we help sort that out with your insurance company."),
-            ("The wait", "What can come up", "We will get back to you.", "What to know", "That is why one call to our shop helps. We stay with you on the claim and keep you in the loop."),
+            ("Which shop do I use?", "In Connecticut you choose the licensed repair shop. Your insurance company cannot require a specific shop."),
+            ("Photo estimates", "Photos show what a camera sees. If more damage turns up at the shop, we help sort that out with your insurance company."),
+            ("Questions about the claim?", "Call our shop and we will talk it through."),
         ]
         rent_h, rent_p = "Rental car", "We can help you get into a rental car if you need one. Coverage and cost depend on your policy."
         ins_h, ins_p = "Insurance help", "We help with your claim. Whatever insurance company you have, you can choose us. We have your best interest in mind."
@@ -825,11 +825,11 @@ def drivers(lang):
             ("Reparamos su auto", "Reparacion de colisiones, igualacion computarizada de pintura y trabajo de bastidor en nuestro taller."),
             ("Usted recoge su auto", "Le entregamos las llaves."),
         ]
-        run_h, run_ey = "Si el proceso del seguro se siente confuso", "Usted puede elegir"
+        run_h, run_ey = "Preguntas que surgen, y lo que debe saber.", "Usted puede elegir"
         rows = [
-            ("Despues del choque", "Lo que puede surgir", "Use nuestro taller. O envie fotos por CarWise.", "Lo que debe saber", "En Connecticut, usted elige el taller de reparacion con licencia. Su compania de seguros no puede exigirle un taller especifico."),
-            ("El estimado", "Lo que puede surgir", "Un estimado hecho a partir de fotos.", "Lo que debe saber", "Las fotos solo muestran lo que ve una camara. Si en el taller aparece mas dano, le ayudamos a resolverlo con su compania de seguros."),
-            ("La espera", "Lo que puede surgir", "Le devolvemos la llamada.", "Lo que debe saber", "Por eso ayuda una llamada a nuestro taller. Le acompanamos en el reclamo y lo mantenemos al tanto."),
+            ("¿Qué taller uso?", "En Connecticut usted elige el taller de reparación con licencia. Su compañía de seguros no puede exigirle un taller específico."),
+            ("Estimados con fotos", "Las fotos muestran lo que ve una cámara. Si aparece más daño en el taller, le ayudamos a resolverlo con su compañía de seguros."),
+            ("¿Preguntas sobre el reclamo?", "Llame a nuestro taller y lo hablamos."),
         ]
         rent_h, rent_p = "Auto de alquiler", "Podemos ayudarle a conseguir un auto de alquiler si lo necesita. La cobertura y el costo dependen de su poliza."
         ins_h, ins_p = "Ayuda con el seguro", "Le ayudamos con su reclamo. Cualquiera que sea su compania de seguros, usted puede elegirnos. Tenemos en mente su mejor interes."
@@ -843,12 +843,12 @@ def drivers(lang):
         share_t, now, simple, choose = "Que hacer despues de un accidente | New England Collision", "Ahora mismo", "Un camino sencillo", "Su derecho a elegir"
 
     allq = "All questions and answers" if lang == "en" else "Todas las preguntas y respuestas"
-    call24 = ("<b>Call us within 24 hours of the accident.</b> If anyone is hurt, call 911 first." if lang == "en"
-              else "<b>Ll\u00e1menos dentro de las 24 horas del accidente.</b> Si alguien est\u00e1 herido, llame primero al 911.")
+    call24 = ("<b>Call us within 24 hours of the accident.</b> We answer the phone Monday to Friday, 8:00 AM to 4:30 PM. If anyone is hurt, call 911 first." if lang == "en"
+              else "<b>Ll\u00e1menos dentro de las 24 horas del accidente.</b> Contestamos el tel\u00e9fono de lunes a viernes, 8:00 a.m. a 4:30 p.m. Si alguien est\u00e1 herido, llame primero al 911.")
     jn = ["At the scene", "What happens next", "Your right to choose", "Questions"] if lang == "en" else ["En el lugar", "Qu\u00e9 sigue", "Su derecho a elegir", "Preguntas"]
     ticks_h = "".join(f"<li>{t}</li>" for t in ticks)
     steps_h = "".join(f"<li><b>{a}</b>{b}</li>" for a,b in steps)
-    rows_h = "".join(f'<div class="row"><b class="l">{a}</b><div><b>{b}</b><br>{c}</div><div><b>{d}</b><br>{e_}</div></div>' for a,b,c,d,e_ in rows)
+    rows_h = "".join(f'<div class="row"><b class="l">{a}</b><div>{b}</div></div>' for a,b in rows)
     fq = "".join(f'<details class="faq"><summary>{e(q)}</summary><div>{e(a)}</div></details>' for q,a in faq)
     path = "/for-drivers/" if lang=="en" else "/es/for-drivers/"
     inner = f"""
@@ -888,7 +888,7 @@ def partners(lang):
             ("Insurance agents", "Your client can choose the licensed repair shop. If they choose New England Collision, call us or send them to our drivers page. They can start a CarWise photo estimate or call the shop."),
             ("Dealers", "Collision repair for cars. Call the shop, tell us what you need, and we will talk through the details."),
             ("Fleets", "Call the shop and tell us the vehicles you run. We repair cars. For other vehicle types, tell us what you have and we will tell you if we can take it."),
-            ("Tow drivers", f"Towing a driver's car and asked where to go? The driver chooses the shop. Call the shop at {PHONE} before you head over, so we know it is coming."),
+            ("Tow drivers", f"Towing a driver's car? The driver chooses the shop. If they choose us, call the shop at {PHONE} before you head over, so we know it is coming."),
         ]
         tell_h, tells = "What to tell us when you call", ["Your name and company", "The best phone number to reach you", "What vehicle, or what kind of vehicles", "What you need and when"]
         cw_h, cw_p = "Your customer can send photos", "Drivers can send photos of the damage and start an estimate on CarWise, then talk to us during shop hours."
@@ -904,7 +904,7 @@ def partners(lang):
             ("Agentes de seguros", "Su cliente puede elegir el taller de reparacion con licencia. Si elige New England Collision, llamenos o envielo a nuestra pagina para conductores. Puede comenzar un estimado con fotos en CarWise o llamar al taller."),
             ("Concesionarios", "Reparacion de colisiones para autos. Llame al taller, diganos que necesita y lo hablamos."),
             ("Flotas", "Llame al taller y cuentenos los vehiculos que maneja. Reparamos autos. Para otros tipos de vehiculo, diganos que tiene y le diremos si podemos atenderlo."),
-            ("Conductores de grua", f"Esta remolcando el auto de un conductor y le preguntaron a donde ir? El conductor elige el taller. Llame al taller al {PHONE} antes de venir, para que sepamos que esta en camino."),
+            ("Conductores de grua", f"¿Remolca el carro de un conductor? El conductor elige el taller. Si nos elige, llame al taller al {PHONE} antes de venir, para saber que viene."),
         ]
         tell_h, tells = "Que decirnos cuando llame", ["Su nombre y su empresa", "El mejor telefono para localizarle", "Que vehiculo, o que tipo de vehiculos", "Que necesita y para cuando"]
         cw_h, cw_p = "Su cliente puede enviar fotos", "Los conductores pueden enviar fotos del dano y comenzar un estimado en CarWise, y luego hablar con nosotros en el horario del taller."
@@ -988,8 +988,8 @@ def services(lang):
         more = f'<a href="{pref(lang)+"/auto-body/" if pref(lang) else "/auto-body/"}">Read more about our auto body repair</a> · <a href="{pref(lang)+"/intake/" if pref(lang) else "/intake/"}">Start your repair</a>'
         crumbs = "Services"
     else:
-        title, desc = "Servicios de hojalateria en West Haven, CT | New England Collision", "Reparacion de colisiones, pintura e igualacion de color, enderezado de bastidor, ayuda con el seguro y entrega de auto de alquiler en West Haven, CT. Llame al (203) 389-6400."
-        h, lead = "En que podemos ayudarle", "Reparacion de colisiones, pintura, bastidor, ayuda con el seguro y entrega de auto de alquiler."
+        title, desc = "Servicios de hojalateria en West Haven, CT | New England Collision", "Reparaciones por reclamo de seguro, ayuda con pérdida total, motocicletas, colisiones, pintura y trabajo de bastidor en West Haven, CT. Llame al (203) 389-6400."
+        h, lead = "En qué podemos ayudarle", "Reparaciones por reclamo de seguro, ayuda con pérdida total, reparación de motocicletas, reparación de colisiones, pintura y trabajo de bastidor."
         intro = "En New England Collision, queremos cuidarle bien desde la primera llamada hasta el dia en que le devolvemos su vehiculo reparado. Si su vehiculo estuvo en un accidente, llámenos y desde ahí le ayudamos."
         cards = [
             ("Reparaciones por reclamo de seguro", "Reparamos su carro o su motocicleta y le ayudamos con su reclamo, con la compania que usted tenga. Tenemos en mente su mejor interes."),
@@ -1013,14 +1013,14 @@ def concierge(lang):
     if lang == "en":
         title, desc = "Concierge Help in West Haven, CT: Insurance | New England Collision", "Help with your insurance claim from New England Collision in West Haven, CT. Call (203) 389-6400."
         h, lead = "We will help you from the first call.", "If your vehicle was in an accident, call us and we help from there."
-        intro_h, intro = "You can expect extra care", "We take care of the rest so you can get back to what you were doing before your life was interrupted."
+        intro_h, intro = "You can expect extra care", "Call us and we will help you from the first call."
         ticks = ["Help with your insurance claim, with whatever company you have"]
         good, good_p, rel, crumbs = "Good to know", "Rental coverage and cost depend on your insurance policy. Call us and we will talk it through.", "Related", "Concierge"
         rel_links = f'<a href="{pref(lang)+"/for-drivers/" if pref(lang) else "/for-drivers/"}">What happens next, step by step</a> · <a href="{pref(lang)+"/know-your-rights/" if pref(lang) else "/know-your-rights/"}">Your right to choose the shop</a> · <a href="{pref(lang)+"/intake/" if pref(lang) else "/intake/"}">Start your repair</a>'
     else:
         title, desc = "Ayuda de conserjeria en West Haven, CT: seguro y alquiler | New England Collision", "Ayuda con su reclamo de seguro en New England Collision, West Haven, CT. Llame al (203) 389-6400."
         h, lead = "Le ayudamos desde la primera llamada.", "Si su vehiculo estuvo en un accidente, llámenos y desde ahí le ayudamos."
-        intro_h, intro = "Puede esperar un cuidado extra", "Nos encargamos del resto para que pueda volver a lo que hacia antes de que su vida se interrumpiera."
+        intro_h, intro = "Puede esperar un cuidado extra", "Llámenos y le ayudamos desde la primera llamada."
         ticks = ["Ayuda con su reclamo de seguro, con la compania que usted tenga"]
         good, good_p, rel, crumbs = "Bueno saberlo", "La cobertura y el costo del alquiler dependen de su poliza. Llamenos y lo hablamos.", "Relacionado", "Conserjeria"
         rel_links = '<a href="/es/for-drivers/">Que sigue, paso a paso</a> · <a href="/es/know-your-rights/">Su derecho a elegir el taller</a> · <a href="/es/intake/">Comience su reparacion</a>'
