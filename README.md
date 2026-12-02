@@ -1,7 +1,7 @@
-# New England Collision website
+# New England Collision website (rebuild, staging branch)
 
-This repo serves the "We're doing some updates" page for New England Collision, 465 Derby Ave, West Haven, CT.
+This branch is a STAGING copy of the Dec 2, 2026 rebuild. GitHub Pages deploys from `main` only. Pushing this branch does not change necollision.com.
 
-Preview (before DNS is pointed): https://joeperronebiz-bot.github.io/necollision-site/
+Go live (needs Joe's yes, after Mirror PASS): merge this branch into `main`. The existing GitHub Actions workflow deploys on push to `main`.
 
-The custom domain necollision.com will be added in this repo only after the page passes review and a phone test, and only then should DNS be changed. Email DNS records must not be changed.
+Do not change email DNS (MX, SPF, autodiscover) if a Netlify fallback is used later.
