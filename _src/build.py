@@ -73,7 +73,7 @@ UI = {
     "nav": "Main", "visit": "Visit", "explore": "Explore", "follow": "Follow and review",
     "directions": "Get directions", "hours": "Monday to Friday, 8:00 AM to 4:30 PM",
     "hours_short": "Mon to Fri, 8:00 AM to 4:30 PM",
-    "footer_blurb": "Auto body and collision repair.<br>Family owned on Derby Ave since 1996.",
+    "footer_blurb": "Auto body repair.<br>Family owned on Derby Ave since 1996.",
     "es_line": "Se habla espanol.", "photo_by": "Photo estimates by CarWise",
     "review_us": "Review us on Google", "leave_review": "Leave us a review on Google",
     "more_reviews": "Read more reviews", "stars_on": "5 stars on Google",
@@ -94,7 +94,7 @@ UI = {
     "nav": "Principal", "visit": "Visitenos", "explore": "Explorar", "follow": "Siganos y dejenos una resena",
     "directions": "Como llegar", "hours": "Lunes a viernes, 8:00 a.m. a 4:30 p.m.",
     "hours_short": "Lun a vie, 8:00 a.m. a 4:30 p.m.",
-    "footer_blurb": "Hojalateria y reparacion de colisiones.<br>De familia, en Derby Ave, desde 1996.",
+    "footer_blurb": "Reparacion de hojalateria.<br>De familia, en Derby Ave, desde 1996.",
     "es_line": "Se habla espanol.", "photo_by": "Estimados con fotos a trav\u00e9s de CarWise",
     "review_us": "Resenenos en Google", "leave_review": "Dejenos una resena en Google",
     "more_reviews": "Leer mas resenas", "stars_on": "5 estrellas en Google",
@@ -262,7 +262,7 @@ def next_steps(lang, intro=True, sec_cls="", sec_id="next", btns=True):
             ("Llámenos o envíe fotos", f'Llame al <a href="{TEL}">{PHONE}</a>, de lunes a viernes, de 8:00 a.m. a 4:30 p.m. O envíe fotos por CarWise desde su teléfono, a cualquier hora. No tiene que venir al taller para empezar. El sitio de CarWise está en inglés. Si llama, le ayudamos en español.'),
             ("Trabajamos con su compañía de seguros en la reparación", "Las inspecciones del seguro se hacen dentro de nuestro taller."),
             ("Un carro de alquiler, si lo necesita", "Podemos ayudarle a conseguir un carro de alquiler. La cobertura y el costo dependen de su póliza."),
-            ("Reparamos su carro y le entregamos las llaves", "Cada reparación es distinta, así que hablamos el plazo con usted cuando sabemos lo que el carro necesita."),
+            ("Reparamos su carro y le entregamos las llaves", "Cada reparación es distinta, así que hablamos del plazo con usted cuando sabemos lo que el carro necesita."),
         ]
     li = "".join(f"<li><b>{a}</b>{b}</li>" for a, b in steps)
     cls = f' class="{sec_cls}"' if sec_cls else ""
@@ -292,7 +292,7 @@ def answers_block(lang, sec_cls="alt", sec_id="answers"):
         ey, h = "Respuestas claras", "Preguntas que nos hacen antes de llamar"
         cards = [
             ("¿Va a pagar usted mismo?", "No publicamos precios, porque cada reparación es distinta. Envíe fotos por CarWise para una primera mirada sin venir al taller, o llame y pregunte cuánto costará su reparación antes de decidir. Veteranos y militares en servicio activo: 10% de descuento en mano de obra con identificación militar."),
-            ("¿Necesita su carro para trabajar, o maneja para una aplicación de viajes?", "Díganos cuando llame. Hablamos el plazo cuando sabemos lo que el carro necesita, y podemos ayudarle a conseguir un carro de alquiler si lo necesita. La cobertura depende de su póliza."),
+            ("¿Necesita su carro para trabajar, o maneja para una aplicación de viajes?", "Díganos cuando llame. Hablamos del plazo cuando sabemos lo que el carro necesita, y podemos ayudarle a conseguir un carro de alquiler si lo necesita. La cobertura depende de su póliza."),
             ("¿Eléctrico, híbrido, o un carro nuevo con sensores?", "Reparamos vehículos eléctricos e híbridos en el taller. La calibración de sensores y cámaras se hace a través de un socio de confianza."),
             ("¿Le dijeron que puede ser pérdida total?", f'Lo primero es una valoración justa de su carro. Puede preguntarle a su compañía de seguros cómo lo valoró, y tomarse el tiempo que necesite con sus preguntas. Para carros y motocicletas de menos de 10 años. <a href="{TL_LINK[lang]}">Ayuda con pérdida total \u2192</a>'),
             ("¿Su motocicleta tuvo un accidente?", f'Reparamos motocicletas nuevas, de menos de 10 años, después de un accidente. Trabajamos con su compañía de seguros en la reparación. <a href="{M_LINK[lang]}">Reparación de motocicletas \u2192</a>'),
@@ -382,7 +382,7 @@ def faq_all(lang):
         ("\u00bfHablan espa\u00f1ol?", "S\u00ed. Se habla espa\u00f1ol. Este sitio tiene una versi\u00f3n en espa\u00f1ol de cada p\u00e1gina, y puede llamar al taller al (203) 389-6400."),
         ("\u00bfD\u00f3nde est\u00e1n y cu\u00e1ndo abren?", "465 Derby Ave, West Haven, CT 06516. De lunes a viernes, de 8:00 a.m. a 4:30 p.m. Tel\u00e9fono (203) 389-6400."),
         ("¿Cuánto costará mi reparación si pago yo?", "No publicamos precios, porque cada reparación es distinta. Envíe fotos por CarWise para una primera mirada sin venir al taller, o llame al (203) 389-6400 y pregunte cuánto costará su reparación antes de decidir. Veteranos y militares en servicio activo: 10% de descuento en mano de obra con identificación militar."),
-        ("Necesito mi carro para trabajar. ¿Qué pasa mientras está en el taller?", "Díganos cuando llame. Hablamos el plazo cuando sabemos lo que el carro necesita, y podemos ayudarle a conseguir un carro de alquiler si lo necesita. La cobertura y el costo dependen de su póliza."),
+        ("Necesito mi carro para trabajar. ¿Qué pasa mientras está en el taller?", "Díganos cuando llame. Hablamos del plazo cuando sabemos lo que el carro necesita, y podemos ayudarle a conseguir un carro de alquiler si lo necesita. La cobertura y el costo dependen de su póliza."),
         ("¿Trabajan con carros eléctricos, híbridos o con sensores de asistencia al conductor?", "Reparamos vehículos eléctricos e híbridos en el taller. La calibración de sensores y cámaras se hace a través de un socio de confianza."),
     ]
 
@@ -575,8 +575,8 @@ TITLE_OVR = {
  "/motorcycle-repair/": ("Motorcycle Accident Repair, West Haven CT | New England Collision", "Motorcycle accident repair in West Haven, CT, for bikes under 10 years old. We work with your insurance company on the repair. Call within 24 hours of the accident: (203) 389-6400."),
  "/know-your-rights/": ("Choose Your Repair Shop in CT | New England Collision", "In Connecticut you choose the licensed repair shop. Your insurance company cannot require a specific shop. Plain words, with the statute. (203) 389-6400."),
  "/partners/": ("Partners: Agents, Dealers, Fleets, Tow | New England Collision", "Insurance agents, dealers, fleets and tow drivers: how to reach New England Collision in West Haven, CT. Call the shop at (203) 389-6400."),
- "/services/": ("Collision Repair Services, West Haven CT | New England Collision", "Repairs after an accident, total loss help, motorcycle accident repair, collision repair, paint and frame work in West Haven, CT. Call (203) 389-6400."),
- "/auto-body/": ("Collision Repair on Derby Ave, West Haven | New England Collision", "Collision repair, computerized paint matching and frame straightening in West Haven, CT. Family owned since 1996. Call (203) 389-6400."),
+ "/services/": ("Auto Body Repair Services, West Haven CT | New England Collision", "Repairs after an accident, total loss help, motorcycle accident repair, collision repair, paint and frame work in West Haven, CT. Call (203) 389-6400."),
+ "/auto-body/": ("Auto Body Repair on Derby Ave, West Haven | New England Collision", "Collision repair, computerized paint matching and frame straightening in West Haven, CT. Family owned since 1996. Call (203) 389-6400."),
  "/concierge/": ("Insurance and Rental Help, West Haven | New England Collision", "We work with your insurance company on the repair. New England Collision in West Haven, CT. Call (203) 389-6400."),
  "/contact/": ("Contact and Directions | New England Collision, West Haven", "Call (203) 389-6400, visit 465 Derby Ave, West Haven, CT 06516, or start a photo estimate on CarWise. Monday to Friday, 8:00 AM to 4:30 PM."),
  "/reviews/": ("Customer Reviews, 4.7 Stars on Google | New England Collision", "Real Google reviews from drivers in West Haven, CT, quoted exactly as written. 4.7 stars on Google. Leave your own review in one tap."),
@@ -858,7 +858,7 @@ def drivers(lang):
             ("Revisamos el carro", "Las fotos son una primera mirada. Algunos daños solo se ven cuando el carro está en el taller. Las inspecciones del seguro se hacen dentro de nuestro taller."),
             ("Le ayudamos con un auto de alquiler si lo necesita", "La cobertura y el costo dependen de su poliza."),
             ("Reparamos su auto", "Reparacion de colisiones, igualacion computarizada de pintura y trabajo de bastidor en nuestro taller."),
-            ("Usted recoge su carro", "Cada reparación es distinta, así que hablamos el plazo con usted cuando sabemos lo que el carro necesita. Luego le entregamos las llaves."),
+            ("Usted recoge su carro", "Cada reparación es distinta, así que hablamos del plazo con usted cuando sabemos lo que el carro necesita. Luego le entregamos las llaves."),
         ]
         run_h, run_ey = "Preguntas que surgen, y lo que debe saber.", "Usted puede elegir"
         rows = [
@@ -985,7 +985,7 @@ def autobody(lang):
             ("Que debo hacer primero despues de un accidente?", "Llamenos al (203) 389-6400. Le guiamos en los siguientes pasos. Trabajamos con su compañía de seguros en la reparación."),
             ("Puedo elegir mi propio taller?", "Si. En Connecticut tiene derecho a elegir el taller de reparacion con licencia donde se reparara el dano de su vehiculo de motor."),
             ("Pueden igualar la pintura de mi auto?", "Usamos sistemas de igualacion y mezcla computarizada de pintura para que la reparacion se integre con el resto del auto."),
-            ("Cuanto tardara mi reparacion?", "Cada reparacion es distinta. Hablamos el plazo con usted cuando sabemos lo que el auto necesita."),
+            ("Cuanto tardara mi reparacion?", "Cada reparacion es distinta. Hablamos del plazo con usted cuando sabemos lo que el auto necesita."),
             ("Pueden ayudarme con un auto de alquiler?", "Si. Podemos ayudarle a conseguir un auto de alquiler si lo necesita. La cobertura y el costo dependen de su poliza."),
         ]
         qh, cw_h, cw_p, crumbs = "Preguntas que nos hacen", "Cuando usted este listo.", "Llamenos, o envie fotos para comenzar un estimado en CarWise.", "Hojalateria"
