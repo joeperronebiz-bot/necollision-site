@@ -69,7 +69,7 @@ FOOT_LINKS = [
 UI = {
 "en": {
     "skip": "Skip to content", "since": "Family owned since 1996",
-    "call": "Call", "call_now": "Call now", "photo": "Send photos. Get an estimate.", "carwise": "CarWise",
+    "call": "Call", "call_now": "Call", "photo": "Send photos. Get an estimate.", "carwise": "CarWise",
     "nav": "Main", "visit": "Visit", "explore": "Explore", "follow": "Follow and review",
     "directions": "Get directions", "hours": "Monday to Friday, 8:00 AM to 4:30 PM",
     "hours_short": "Mon to Fri, 8:00 AM to 4:30 PM",
@@ -90,7 +90,7 @@ UI = {
 },
 "es": {
     "skip": "Saltar al contenido", "since": "De familia, desde 1996",
-    "call": "Llamar", "call_now": "Llame ahora", "photo": "Env\u00ede fotos. Reciba un estimado.", "carwise": "CarWise",
+    "call": "Llamar", "call_now": "Llamar", "photo": "Env\u00ede fotos. Reciba un estimado.", "carwise": "CarWise",
     "nav": "Principal", "visit": "Visitenos", "explore": "Explorar", "follow": "Siganos y dejenos una resena",
     "directions": "Como llegar", "hours": "Lunes a viernes, 8:00 a.m. a 4:30 p.m.",
     "hours_short": "Lun a vie, 8:00 a.m. a 4:30 p.m.",
@@ -597,9 +597,21 @@ TITLE_OVR = {
 def holiday_strip(lang):
     if not HOLIDAY:
         return ""
-    t = "Happy Holidays from all of us at New England Collision." if lang == "en" else "Felices Fiestas de parte de todos en New England Collision."
-    mark = '<span class="flake" aria-hidden="true">❄</span>'
-    return f'<div class="holiday" role="note">{mark}{t}{mark}</div>\n'
+    if lang == "en":
+        greet, under = "Happy Holidays", "from all of us at New England Collision"
+    else:
+        greet, under = "Felices Fiestas", "de parte de todos en New England Collision"
+    holly = '<svg class="holly-svg" viewBox="0 0 64 76" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><path fill="#0E4A28" d="M30 44L18 32l5-2-8-12 5 1L10 6l14 12 2-7 8 14 5-3-6 12 5 5z"/><path fill="#227A42" d="M34 16l10-10-3 9 12-4-8 9 12 3-12 7 5 9-11-8 1 9z"/><path fill="#16592F" d="M34 40l10 10-5 2 7 10-8-6 1 11-7-11-8 9 6-11-10-1z"/><path fill="#0A3A20" d="M31 44h3v10h-3z"/><circle cx="30" cy="52" r="6.3" fill="#C5112F"/><circle cx="21.4" cy="58.2" r="5.5" fill="#9E1025"/><circle cx="38.8" cy="58.6" r="5.5" fill="#D61A33"/><circle cx="28.5" cy="49.8" r="1.9" fill="#F7D3D3"/><circle cx="20.2" cy="56.4" r="1.5" fill="#F7D3D3"/><circle cx="37.4" cy="56.8" r="1.5" fill="#F7D3D3"/></svg>'
+    return (
+        '<div class="holiday" role="note">'
+        f'<span class="holly holly-l" aria-hidden="true">{holly}</span>'
+        '<span class="holiday-copy">'
+        f'<span class="holiday-greet">{greet}</span>'
+        f'<span class="holiday-from">{under}</span>'
+        '</span>'
+        f'<span class="holly holly-r" aria-hidden="true">{holly}</span>'
+        '</div>\n'
+    )
 
 def jump_nav(lang, items):
     lab = "On this page" if lang == "en" else "En esta p\u00e1gina"
@@ -671,6 +683,7 @@ def layout(path, title, desc, body, current, schema=None, noindex=False, crumbs=
         '<link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192.png">\n'
         '<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">\n'
         '<link rel="preload" as="font" href="/assets/fonts/instrument-serif.woff2" type="font/woff2" crossorigin>\n'
+        '<link rel="preload" as="font" href="/assets/fonts/mountainsofchristmas-bold.woff2" type="font/woff2" crossorigin>\n'
         '<link rel="preload" as="image" href="/assets/nec-logo-round-480.webp" type="image/webp">\n'
         '<link rel="stylesheet" href="/assets/site.css">\n'
         f'{ld}\n'
@@ -692,7 +705,7 @@ def layout(path, title, desc, body, current, schema=None, noindex=False, crumbs=
         '</div>\n'
         f'<div class="fine">&copy; 2026 New England Collision. {ADDR}. <a href="{CARWISE}" rel="noopener" target="_blank">{u["photo_by"]}</a>.</div>\n'
         '</div></footer>\n'
-        f'<div class="bar"><a class="btn btn-line" href="{TEL}">{u["call_now"]}</a>{carwise_btn(lang, u["photo"], "btn btn-red", u["carwise"])}</div>\n'
+        f'<div class="bar">{carwise_btn(lang, u["photo"], "btn btn-red", u["carwise"])}<a class="btn btn-line" href="{TEL}">{u["call_now"]}</a></div>\n'
         '</body></html>'
     )
 
@@ -729,7 +742,7 @@ def home(lang):
         h1 = "You are in the right place."
         lead = "Relax. It was an accident. Family owned on Derby Ave since 1996. The owner knows your name and your repair."
         locked = "Auto body. And only Auto Body. For 3 decades.<br>Independent. Your car, your rights, your call."
-        chips = ["4.7 stars on Google (228 reviews)", "We work with your insurance company on the repair.", "Rental car help if you need one", "Photo estimates from your phone", "Se habla espanol"]
+        chips = ["4.7 stars on Google (228 reviews)", "We work with your insurance company on the repair.", "Rental car options if you need one", "Photo estimates from your phone", "Se habla espanol"]
         say_ey, say_h, on_g = "What drivers say", "Real Google reviews, word for word", "on Google"
         ind_ey, ind_h = "Family owned since 1996", "We work for you, not for an insurance company or shareholders."
         ind_p = "The owner knows your name and your repair. We work with your insurance company on the repair. In Connecticut, you choose the shop."
@@ -744,7 +757,7 @@ def home(lang):
         h1 = "Esta en el lugar correcto."
         lead = "Relájese. Fue un accidente. De familia, en Derby Ave, desde 1996. El dueño conoce su nombre y su reparación."
         locked = "Hojalatería. Y solo hojalatería. Por 3 décadas.<br>Independiente. Su carro, sus derechos, su decisión."
-        chips = ["4.7 estrellas en Google (228 reseñas)", "Trabajamos con su compañía de seguros en la reparación.", "Ayuda con carro de alquiler si lo necesita", "Estimados con fotos desde su teléfono", "Se habla español"]
+        chips = ["4.7 estrellas en Google (228 reseñas)", "Trabajamos con su compañía de seguros en la reparación.", "Opciones de carro de alquiler si lo necesita", "Estimados con fotos desde su teléfono", "Se habla español"]
         say_ey, say_h, on_g = "Lo que dicen los conductores", "Reseñas reales de Google, palabra por palabra", "en Google"
         ind_ey, ind_h = "De familia, desde 1996", "Trabajamos para usted, no para una compañía de seguros ni para accionistas."
         ind_p = "El dueño conoce su nombre y su reparación. Trabajamos con su compañía de seguros en la reparación. En Connecticut, usted elige el taller."
@@ -763,7 +776,7 @@ def home(lang):
 <p class="eyebrow">{eyebrow}</p>
 <h1>{h1}</h1>
 <p class="lead">{lead}</p>
-<div class="btns">{call_btn(lang, "btn btn-red")}{carwise_btn(lang, cls="btn btn-line")}</div>
+<div class="btns">{carwise_btn(lang, cls="btn btn-red")}{call_btn(lang, "btn btn-line")}</div>
 <ul class="facts chips">{chip_html}</ul>
 <p class="locked">{locked}</p>
 {partner_line(lang)}
