@@ -151,7 +151,9 @@ footer.site .fine{border-top:1px solid #333;margin-top:26px;padding-top:16px;fon
 @media(min-width:520px){.hide-m{display:inline}}
 @media print{.top,nav.main,.bar,footer.site .social{display:none}}
 
-.holiday{background:var(--yel);color:#111;text-align:center;font:600 .9rem/1.3 var(--ui);padding:7px 14px}
+.holiday{display:flex;align-items:center;justify-content:center;gap:.35em;background:#6B1518;color:#fff;text-align:center;font:700 clamp(.7rem,2.15vw + .2rem,1.05rem)/1.2 var(--ui);letter-spacing:.02em;padding:10px 10px 8px;white-space:nowrap;position:relative;border-bottom:2px solid var(--yel)}
+.holiday:before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:repeating-linear-gradient(90deg,#fff 0 5px,#c5112f 5px 10px)}
+.holiday .flake{color:var(--yel);font-size:.9em;line-height:1;flex:none}
 .jump ul{list-style:none;margin:0 0 18px;padding:0;display:flex;flex-wrap:wrap;gap:8px}
 .jump a{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border:1.5px solid var(--ink);border-radius:999px;color:var(--ink);text-decoration:none;font:600 .92rem/1 var(--ui);background:#fff}
 .jump a:hover{background:var(--ink);color:#fff}
@@ -226,7 +228,7 @@ footer.site .fine{margin-top:36px;padding-top:22px}
 }
 .grid>.vet{align-self:start}
 
-/* ===== v2, Dec 2 2026 night: first-screen chips, answer cards, next steps. Yellow stays only on the holiday strip. ===== */
+/* ===== v2, Dec 2 2026 night: first-screen chips, answer cards, next steps. ===== */
 .help{border-left-color:var(--red)}
 .facts.chips{gap:8px;margin-top:1.3em}
 .facts.chips li{display:inline-flex;align-items:center;padding:6px 12px;border:1px solid #4a4642;border-radius:999px;background:#211f1e;color:#efe9de;font:600 .88rem/1.3 var(--ui)}

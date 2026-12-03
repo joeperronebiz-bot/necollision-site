@@ -597,8 +597,9 @@ TITLE_OVR = {
 def holiday_strip(lang):
     if not HOLIDAY:
         return ""
-    t = "Happy holidays from all of us at New England Collision." if lang == "en" else "Felices fiestas de parte de todos en New England Collision."
-    return f'<div class="holiday" role="note">{t}</div>\n'
+    t = "Happy Holidays from all of us at New England Collision." if lang == "en" else "Felices Fiestas de parte de todos en New England Collision."
+    mark = '<span class="flake" aria-hidden="true">❄</span>'
+    return f'<div class="holiday" role="note">{mark}{t}{mark}</div>\n'
 
 def jump_nav(lang, items):
     lab = "On this page" if lang == "en" else "En esta p\u00e1gina"
