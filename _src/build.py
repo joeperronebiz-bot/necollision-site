@@ -299,7 +299,7 @@ def answers_block(lang, sec_cls="alt", sec_id="answers"):
             ("¿No sabe a cuál taller ir?", f'En Connecticut usted elige el taller, no la compañía de seguros. Le ayudamos con su reclamo, con la compañía que usted tenga. <a href="{RGT_LINK[lang]}">Sus derechos \u2192</a>'),
         ]
         more = f'<a href="{SVC_LINK[lang]}">Todo lo que reparamos \u2192</a> \u00b7 <a href="{FAQ_LINK[lang]}">Más preguntas y respuestas \u2192</a>'
-    ch = "".join(f'<details class="faq ans"><summary>{a}</summary><div>{b}</div></details>' for a, b in cards)
+    ch = "".join(f'<details class="faq ans" id="{sec_id}-{i+1}"><summary>{a}</summary><div>{b}</div></details>' for i, (a, b) in enumerate(cards))
     return f"""
 <section class="{sec_cls}" id="{sec_id}"><div class="wrap">
 <p class="eyebrow">{ey}</p><h2>{h}</h2>
@@ -1039,7 +1039,9 @@ def services(lang):
         crumbs = "Servicios"
     card_h = "".join(f'<div class="card"><h3>{a}</h3><p>{b}</p></div>' for a,b in cards)
     path = "/services/" if lang=="en" else "/es/services/"
-    inner = f"""<section><div class="wrap"><p>{intro}</p>
+    jl = ([("answers-1", "Paying yourself?"), ("answers-3", "EV, hybrid or sensors?"), ("answers-2", "Need your car for work?")] if lang == "en"
+          else [("answers-1", "\u00bfVa a pagar usted?"), ("answers-3", "\u00bfEl\u00e9ctrico o h\u00edbrido?"), ("answers-2", "\u00bfNecesita su carro para trabajar?")])
+    inner = f"""<section><div class="wrap">{jump_nav(lang, jl)}<p>{intro}</p>
 <div class="grid g2">{card_h}</div>
 <div class="btns">{call_btn(lang, "btn btn-red")}{carwise_btn(lang, cls="btn btn-out")}</div>
 <p class="note" style="margin-top:16px">{more}</p></div></section>
