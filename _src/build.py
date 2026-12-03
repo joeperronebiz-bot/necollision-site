@@ -211,15 +211,15 @@ def independent_block(lang):
     if lang == "en":
         h = "We work for you, not for an insurance company or shareholders. Your car, your rights, your call."
         p = "Relax. It was an accident. The owner knows your name and your repair. We work for you, not private equity or shareholders. We have your best interest in mind."
-        line = "We help with your claim, with whatever insurance company you have. In Connecticut, you choose the shop."
-        close = "We still help with the claim. We just do not forget who we work for: you."
+        line = "We work with your insurance company on the repair. In Connecticut, you choose the shop."
+        close = "We just do not forget who we work for: you."
         ey, rights = "Family owned since 1996", "Your right to choose the shop"
         href = "/know-your-rights/"
     else:
         h = "Trabajamos para usted, no para una compañía de seguros ni para accionistas. Su carro, sus derechos, su decisión."
         p = "Relájese. Fue un accidente. El dueño conoce su nombre y su reparación. Trabajamos para usted, no para el capital privado ni para accionistas. Tenemos en mente su mejor interés."
-        line = "Le ayudamos con su reclamo, con la compañía de seguros que usted tenga. En Connecticut, usted elige el taller."
-        close = "Aun así le ayudamos con el reclamo. Solo que no olvidamos para quién trabajamos: para usted."
+        line = "Trabajamos con su compañía de seguros en la reparación. En Connecticut, usted elige el taller."
+        close = "Solo que no olvidamos para quién trabajamos: para usted."
         ey, rights = "De familia, desde 1996", "Su derecho a elegir el taller"
         href = "/es/know-your-rights/"
     return f"""
@@ -251,7 +251,7 @@ def next_steps(lang, intro=True, sec_cls="", sec_id="next", btns=True):
         p = "If you can, call within 24 hours of the accident. If anyone is hurt, call 911 first."
         steps = [
             ("Call us or send photos", f'Call <a href="{TEL}">{PHONE}</a>, Monday to Friday, 8:00 AM to 4:30 PM. Or send photos on CarWise from your phone, any time. You do not need to drive in to start.'),
-            ("We help with your insurance claim", "With whatever insurance company you have. Insurance inspections are done inside our shop."),
+            ("We work with your insurance company on the repair", "Insurance inspections are done inside our shop."),
             ("A rental car, if you need one", "We can help you get into a rental car. Coverage and cost depend on your policy."),
             ("We repair it and hand you the keys", "Every repair is different, so we talk through the timeline with you once we know what the car needs."),
         ]
@@ -260,7 +260,7 @@ def next_steps(lang, intro=True, sec_cls="", sec_id="next", btns=True):
         p = "Si puede, llame dentro de las 24 horas del accidente. Si alguien está herido, llame primero al 911."
         steps = [
             ("Llámenos o envíe fotos", f'Llame al <a href="{TEL}">{PHONE}</a>, de lunes a viernes, de 8:00 a.m. a 4:30 p.m. O envíe fotos por CarWise desde su teléfono, a cualquier hora. No tiene que venir al taller para empezar. El sitio de CarWise está en inglés. Si llama, le ayudamos en español.'),
-            ("Le ayudamos con su reclamo de seguro", "Con la compañía de seguros que usted tenga. Las inspecciones del seguro se hacen dentro de nuestro taller."),
+            ("Trabajamos con su compañía de seguros en la reparación", "Las inspecciones del seguro se hacen dentro de nuestro taller."),
             ("Un carro de alquiler, si lo necesita", "Podemos ayudarle a conseguir un carro de alquiler. La cobertura y el costo dependen de su póliza."),
             ("Reparamos su carro y le entregamos las llaves", "Cada reparación es distinta, así que hablamos el plazo con usted cuando sabemos lo que el carro necesita."),
         ]
@@ -276,16 +276,16 @@ def next_steps(lang, intro=True, sec_cls="", sec_id="next", btns=True):
 
 def answers_block(lang, sec_cls="alt", sec_id="answers"):
     """Plain answers for cost, rideshare and work drivers, EV and sensors, total loss, motorcycles, choosing the shop.
-    No prices, no free-estimate claim, no certification or EV capability claim (see facts-for-joe.md)."""
+    No prices, no free-estimate claim, no certification claim. EV and ADAS lines are Joe-confirmed Dec 3, 2026."""
     if lang == "en":
         ey, h = "Straight answers", "Questions people ask before they call"
         cards = [
             ("Paying for it yourself?", "We do not post prices, because every repair is different. Send photos on CarWise for a first look without driving in, or call and ask what your repair will cost before you decide. Veterans and active military: 10% off labor with a military ID."),
             ("Need your car for work, or drive for a rideshare app?", "Tell us when you call. We talk through the timeline once we know what the car needs, and we can help you get into a rental car if you need one. Coverage depends on your policy."),
-            ("Electric, hybrid, or a newer car with sensors?", "Call and tell us the make, model and year. We will tell you straight whether it is a job for us."),
-            ("Told it may be a total loss?", f'You do not have to decide anything on the spot. Call us with your questions. For cars and motorcycles under 10 years old. <a href="{TL_LINK[lang]}">Total loss help \u2192</a>'),
-            ("Motorcycle down after a crash?", f'We repair newer bikes, under 10 years old, after an accident, and help with your claim. <a href="{M_LINK[lang]}">Motorcycle repair \u2192</a>'),
-            ("Not sure which shop to use?", f'In Connecticut you choose the shop, not the insurance company. We help with your claim, with whatever company you have. <a href="{RGT_LINK[lang]}">Your rights \u2192</a>'),
+            ("Electric, hybrid, or a newer car with sensors?", "We repair EVs and hybrids in house. Sensor and camera calibration is done through a trusted partner."),
+            ("Told it may be a total loss?", f'What matters first is a fair valuation of your car. You can ask your insurance company how they valued it, and take the time you need with your questions. For cars and motorcycles under 10 years old. <a href="{TL_LINK[lang]}">Total loss help \u2192</a>'),
+            ("Motorcycle down after a crash?", f'We repair newer bikes, under 10 years old, after an accident. We work with your insurance company on the repair. <a href="{M_LINK[lang]}">Motorcycle repair \u2192</a>'),
+            ("Not sure which shop to use?", f'In Connecticut you choose the shop. We work with your insurance company on the repair. <a href="{RGT_LINK[lang]}">Your rights \u2192</a>'),
         ]
         more = f'<a href="{SVC_LINK[lang]}">Everything we fix \u2192</a> \u00b7 <a href="{FAQ_LINK[lang]}">More questions and answers \u2192</a>'
     else:
@@ -293,10 +293,10 @@ def answers_block(lang, sec_cls="alt", sec_id="answers"):
         cards = [
             ("¿Va a pagar usted mismo?", "No publicamos precios, porque cada reparación es distinta. Envíe fotos por CarWise para una primera mirada sin venir al taller, o llame y pregunte cuánto costará su reparación antes de decidir. Veteranos y militares en servicio activo: 10% de descuento en mano de obra con identificación militar."),
             ("¿Necesita su carro para trabajar, o maneja para una aplicación de viajes?", "Díganos cuando llame. Hablamos el plazo cuando sabemos lo que el carro necesita, y podemos ayudarle a conseguir un carro de alquiler si lo necesita. La cobertura depende de su póliza."),
-            ("¿Eléctrico, híbrido, o un carro nuevo con sensores?", "Llame y díganos la marca, el modelo y el año. Le diremos claramente si es un trabajo para nosotros."),
-            ("¿Le dijeron que puede ser pérdida total?", f'No tiene que decidir nada en el momento. Llámenos con sus preguntas. Para carros y motocicletas de menos de 10 años. <a href="{TL_LINK[lang]}">Ayuda con pérdida total \u2192</a>'),
-            ("¿Su motocicleta tuvo un accidente?", f'Reparamos motocicletas nuevas, de menos de 10 años, después de un accidente, y le ayudamos con su reclamo. <a href="{M_LINK[lang]}">Reparación de motocicletas \u2192</a>'),
-            ("¿No sabe a cuál taller ir?", f'En Connecticut usted elige el taller, no la compañía de seguros. Le ayudamos con su reclamo, con la compañía que usted tenga. <a href="{RGT_LINK[lang]}">Sus derechos \u2192</a>'),
+            ("¿Eléctrico, híbrido, o un carro nuevo con sensores?", "Reparamos vehículos eléctricos e híbridos en el taller. La calibración de sensores y cámaras se hace a través de un socio de confianza."),
+            ("¿Le dijeron que puede ser pérdida total?", f'Lo primero es una valoración justa de su carro. Puede preguntarle a su compañía de seguros cómo lo valoró, y tomarse el tiempo que necesite con sus preguntas. Para carros y motocicletas de menos de 10 años. <a href="{TL_LINK[lang]}">Ayuda con pérdida total \u2192</a>'),
+            ("¿Su motocicleta tuvo un accidente?", f'Reparamos motocicletas nuevas, de menos de 10 años, después de un accidente. Trabajamos con su compañía de seguros en la reparación. <a href="{M_LINK[lang]}">Reparación de motocicletas \u2192</a>'),
+            ("¿No sabe a cuál taller ir?", f'En Connecticut usted elige el taller. Trabajamos con su compañía de seguros en la reparación. <a href="{RGT_LINK[lang]}">Sus derechos \u2192</a>'),
         ]
         more = f'<a href="{SVC_LINK[lang]}">Todo lo que reparamos \u2192</a> \u00b7 <a href="{FAQ_LINK[lang]}">Más preguntas y respuestas \u2192</a>'
     ch = "".join(f'<details class="faq ans" id="{sec_id}-{i+1}"><summary>{a}</summary><div>{b}</div></details>' for i, (a, b) in enumerate(cards))
@@ -317,22 +317,22 @@ def photo_next(lang):
 
 
 def lead_block(lang, callout=True, compact=False):
-    """Top jobs: insurance claim repairs and total loss help. Calm 24 hour framing. No prices, no storage fees, no process detail."""
+    """Top jobs: repairs after an accident, and total loss help. Calm 24 hour framing. No prices, no storage fees, no process detail."""
     if lang == "en":
-        ey, h = "What we do first", "Insurance claim repairs and total loss help"
-        p = "Most people come to us after an accident. We help with your insurance claim and your repair, on cars and on motorcycles."
+        ey, h = "What we do first", "Repairs after an accident, and total loss help"
+        p = "Most people come to us after an accident. We repair your car or motorcycle. We work with your insurance company on the repair."
         cards = [
-            ("Insurance claim repairs", "We repair your car or motorcycle and help with your claim, with whatever company you have. You choose the shop."),
-            ("Total loss help", "Told your car or motorcycle may be a total loss? Call us with your questions. You do not have to decide anything on the spot. We will talk it through in plain English. For cars and motorcycles under 10 years old. <a href=\"/total-loss-help/\">More about total loss help \u2192</a>"),
+            ("Repairs after an accident", "We repair your car or motorcycle. We work with your insurance company on the repair."),
+            ("Total loss help", "What matters first is a fair valuation of your car. You can ask your insurance company how they valued it, and take the time you need with your questions. For cars and motorcycles under 10 years old. <a href=\"/total-loss-help/\">More about total loss help \u2192</a>"),
         ]
         call_out = "<b>Call us within 24 hours of the accident.</b> We answer the phone Monday to Friday, 8:00 AM to 4:30 PM. If you can, call within a day. Sooner is easier, and you do not have to figure it out alone. If anyone is hurt, call 911 first."
         more = "Motorcycle accident repair \u2192"
     else:
-        ey, h = "Lo primero que hacemos", "Reparaciones por reclamo de seguro y ayuda con p\u00e9rdida total"
-        p = "La mayor\u00eda de las personas viene despu\u00e9s de un accidente. Le ayudamos con su reclamo de seguro y con su reparaci\u00f3n, en carros y en motocicletas."
+        ey, h = "Lo primero que hacemos", "Reparaciones después de un accidente, y ayuda con pérdida total"
+        p = "La mayoría de las personas viene después de un accidente. Reparamos su carro o su motocicleta. Trabajamos con su compañía de seguros en la reparación."
         cards = [
-            ("Reparaciones por reclamo de seguro", "Reparamos su carro o su motocicleta y le ayudamos con su reclamo, con la compa\u00f1\u00eda que usted tenga. Usted elige el taller."),
-            ("Ayuda con p\u00e9rdida total", "\u00bfLe dijeron que su carro o su motocicleta puede ser p\u00e9rdida total? Ll\u00e1menos con sus preguntas. No tiene que decidir nada en el momento. Lo hablamos en palabras sencillas. Para carros y motocicletas de menos de 10 a\u00f1os. <a href=\"/es/total-loss-help/\">M\u00e1s sobre la ayuda con p\u00e9rdida total \u2192</a>"),
+            ("Reparaciones después de un accidente", "Reparamos su carro o su motocicleta. Trabajamos con su compañía de seguros en la reparación."),
+            ("Ayuda con pérdida total", "¿Le dijeron que su carro o su motocicleta puede ser pérdida total? Lo primero es una valoración justa de su carro. Puede preguntarle a su compañía de seguros cómo lo valoró, y tomarse el tiempo que necesite con sus preguntas. Para carros y motocicletas de menos de 10 años. <a href=\"/es/total-loss-help/\">Más sobre la ayuda con pérdida total \u2192</a>"),
         ]
         call_out = "<b>Ll\u00e1menos dentro de las 24 horas del accidente.</b> Contestamos el tel\u00e9fono de lunes a viernes, de 8:00 a.m. a 4:30 p.m. Si puede, llame dentro de un d\u00eda. Mientras antes, m\u00e1s f\u00e1cil, y no tiene que resolverlo solo o sola. Si alguien est\u00e1 herido, llame primero al 911."
         more = "Reparaci\u00f3n de motocicletas despu\u00e9s de un accidente \u2192"
@@ -358,32 +358,32 @@ def faq_all(lang):
     """Q&A used on /faq/ and in FAQPage schema. Verified facts only. No prices, no process detail."""
     if lang == "en":
         return [
-            ("What should I do after a car accident in Connecticut?", "Make sure everyone is safe and call 911 if anyone is hurt. If it is safe, move out of traffic, exchange names, phone numbers and insurance details, and take photos of all four sides of each car and the damage up close. Ask the police for the report number. Then call us at (203) 389-6400, ideally within 24 hours of the accident. We answer the phone Monday to Friday, 8:00 AM to 4:30 PM. We will walk you through the next steps, including your insurance claim."),
+            ("What should I do after a car accident in Connecticut?", "Make sure everyone is safe and call 911 if anyone is hurt. If it is safe, move out of traffic, exchange names, phone numbers and insurance details, and take photos of all four sides of each car and the damage up close. Ask the police for the report number. Then call us at (203) 389-6400, ideally within 24 hours of the accident. We answer the phone Monday to Friday, 8:00 AM to 4:30 PM. We will walk you through the next steps. We work with your insurance company on the repair."),
             ("Can I choose my own repair shop in Connecticut?", "Yes. Connecticut law says: \"You have the right to choose the licensed repair shop where the damage to your motor vehicle will be repaired.\" In plain words: your insurance company cannot require you to use a specific repair shop. You choose, not the insurance company."),
-            ("What if my car is totaled in Connecticut?", "An insurance company decides whether a vehicle is a total loss, usually when repairs would cost too much compared with what the vehicle is worth. If you hear the words total loss, you do not have to decide anything on the spot. Call us at (203) 389-6400, ideally within 24 hours of the accident. We answer the phone Monday to Friday, 8:00 AM to 4:30 PM. We help with total loss on cars and motorcycles under 10 years old, and we will talk it through in plain English."),
-            ("Do you do motorcycle accident repair in West Haven?", "Yes. New England Collision repairs motorcycles after accidents at 465 Derby Ave in West Haven, CT. We focus on newer bikes, under 10 years old, and we help with your insurance claim. If anyone was hurt, get medical help first. Then call us at (203) 389-6400, ideally within 24 hours of the accident. We answer the phone Monday to Friday, 8:00 AM to 4:30 PM."),
+            ("What if my car is totaled in Connecticut?", "An insurance company decides whether a vehicle is a total loss, usually when repairs would cost too much compared with what the vehicle is worth. What matters first is a fair valuation of your car. You can ask your insurance company how they valued it, and take the time you need with your questions. Call us at (203) 389-6400, ideally within 24 hours of the accident. We answer the phone Monday to Friday, 8:00 AM to 4:30 PM. For cars and motorcycles under 10 years old."),
+            ("Do you do motorcycle accident repair in West Haven?", "Yes. New England Collision repairs motorcycles after accidents at 465 Derby Ave in West Haven, CT. We focus on newer bikes, under 10 years old. We work with your insurance company on the repair. If anyone was hurt, get medical help first. Then call us at (203) 389-6400, ideally within 24 hours of the accident. We answer the phone Monday to Friday, 8:00 AM to 4:30 PM."),
             ("How does a CarWise photo estimate work?", "CarWise is the photo estimate service we use. You take photos of the damage with your phone and send them through our CarWise link. You do not need to drive in to start. A photo estimate is a first look, and some damage only shows once the car is at the shop. If you would rather talk, call us."),
-            ("Can you help with my insurance claim?", "Yes. We help with your claim, with whatever insurance company you have. In Connecticut you choose the shop."),
+            ("Do you work with my insurance company?", "We work with your insurance company on the repair. In Connecticut you choose the shop."),
             ("Can you help with a rental car?", "We can help you get into a rental car if you need one. Coverage and cost depend on your policy."),
             ("Do you speak Spanish?", "Yes. Se habla espa\u00f1ol. This site has a Spanish version of each page, and you can call the shop at (203) 389-6400."),
             ("Where are you, and when are you open?", "465 Derby Ave, West Haven, CT 06516. Monday to Friday, 8:00 AM to 4:30 PM. Phone (203) 389-6400."),
             ("How much will my repair cost if I pay myself?", "We do not post prices, because every repair is different. Send photos on CarWise for a first look without driving in, or call (203) 389-6400 and ask what your repair will cost before you decide. Veterans and active military get 10% off labor with a military ID."),
             ("I need my car for work. What happens while it is in the shop?", "Tell us when you call. We talk through the timeline once we know what the car needs, and we can help you get into a rental car if you need one. Coverage and cost depend on your policy."),
-            ("Do you work on electric cars, hybrids or cars with driver-assist sensors?", "Call (203) 389-6400 and tell us the make, model and year. We will tell you straight whether it is a job for us."),
+            ("Do you work on electric cars, hybrids or cars with driver-assist sensors?", "We repair EVs and hybrids in house. Sensor and camera calibration is done through a trusted partner."),
         ]
     return [
-        ("\u00bfQu\u00e9 debo hacer despu\u00e9s de un accidente de carro en Connecticut?", "Aseg\u00farese de que todos est\u00e9n bien y llame al 911 si alguien est\u00e1 lastimado. Si es seguro, mu\u00e9vase fuera del tr\u00e1fico, intercambie nombres, tel\u00e9fonos y datos del seguro, y tome fotos de los cuatro lados de cada carro y del da\u00f1o de cerca. Pida a la polic\u00eda el n\u00famero del reporte. Luego ll\u00e1menos al (203) 389-6400, de preferencia dentro de las 24 horas del accidente. Contestamos el tel\u00e9fono de lunes a viernes, de 8:00 a.m. a 4:30 p.m. Le guiamos en los siguientes pasos, incluido su reclamo de seguro."),
+        ("\u00bfQu\u00e9 debo hacer despu\u00e9s de un accidente de carro en Connecticut?", "Aseg\u00farese de que todos est\u00e9n bien y llame al 911 si alguien est\u00e1 lastimado. Si es seguro, mu\u00e9vase fuera del tr\u00e1fico, intercambie nombres, tel\u00e9fonos y datos del seguro, y tome fotos de los cuatro lados de cada carro y del da\u00f1o de cerca. Pida a la polic\u00eda el n\u00famero del reporte. Luego ll\u00e1menos al (203) 389-6400, de preferencia dentro de las 24 horas del accidente. Contestamos el tel\u00e9fono de lunes a viernes, de 8:00 a.m. a 4:30 p.m. Le guiamos en los siguientes pasos. Trabajamos con su compañía de seguros en la reparación."),
         ("\u00bfPuedo elegir mi propio taller de reparaci\u00f3n en Connecticut?", "S\u00ed. La ley de Connecticut dice: \"Usted tiene derecho a elegir el taller de reparaci\u00f3n con licencia donde se reparar\u00e1 el da\u00f1o de su veh\u00edculo de motor.\" En palabras sencillas: su compa\u00f1\u00eda de seguros no puede exigirle un taller espec\u00edfico. Usted elige, no la compa\u00f1\u00eda de seguros."),
-        ("\u00bfQu\u00e9 pasa si mi carro es declarado p\u00e9rdida total en Connecticut?", "La compa\u00f1\u00eda de seguros decide si un veh\u00edculo es p\u00e9rdida total, normalmente cuando la reparaci\u00f3n costar\u00eda demasiado en comparaci\u00f3n con lo que vale el veh\u00edculo. Si le dicen p\u00e9rdida total, no tiene que decidir nada en el momento. Ll\u00e1menos al (203) 389-6400, de preferencia dentro de las 24 horas del accidente. Contestamos el tel\u00e9fono de lunes a viernes, de 8:00 a.m. a 4:30 p.m. Ayudamos con p\u00e9rdida total en carros y motocicletas de menos de 10 a\u00f1os, y lo hablamos en palabras sencillas."),
-        ("\u00bfReparan motocicletas despu\u00e9s de un accidente en West Haven?", "S\u00ed. New England Collision repara motocicletas despu\u00e9s de un accidente en 465 Derby Ave, West Haven, CT. Nos enfocamos en motocicletas nuevas, de menos de 10 a\u00f1os, y le ayudamos con su reclamo de seguro. Si alguien est\u00e1 herido, primero busque atenci\u00f3n m\u00e9dica. Luego ll\u00e1menos al (203) 389-6400, de preferencia dentro de las 24 horas del accidente. Contestamos el tel\u00e9fono de lunes a viernes, de 8:00 a.m. a 4:30 p.m."),
+        ("\u00bfQu\u00e9 pasa si mi carro es declarado p\u00e9rdida total en Connecticut?", "La compa\u00f1\u00eda de seguros decide si un veh\u00edculo es p\u00e9rdida total, normalmente cuando la reparaci\u00f3n costar\u00eda demasiado en comparaci\u00f3n con lo que vale el veh\u00edculo. Lo primero es una valoración justa de su carro. Puede preguntarle a su compañía de seguros cómo lo valoró, y tomarse el tiempo que necesite con sus preguntas. Ll\u00e1menos al (203) 389-6400, de preferencia dentro de las 24 horas del accidente. Contestamos el tel\u00e9fono de lunes a viernes, de 8:00 a.m. a 4:30 p.m. Para carros y motocicletas de menos de 10 a\u00f1os."),
+        ("\u00bfReparan motocicletas despu\u00e9s de un accidente en West Haven?", "S\u00ed. New England Collision repara motocicletas despu\u00e9s de un accidente en 465 Derby Ave, West Haven, CT. Nos enfocamos en motocicletas nuevas, de menos de 10 a\u00f1os, Trabajamos con su compañía de seguros en la reparación. Si alguien est\u00e1 herido, primero busque atenci\u00f3n m\u00e9dica. Luego ll\u00e1menos al (203) 389-6400, de preferencia dentro de las 24 horas del accidente. Contestamos el tel\u00e9fono de lunes a viernes, de 8:00 a.m. a 4:30 p.m."),
         ("\u00bfC\u00f3mo funciona un estimado con fotos de CarWise?", "CarWise es el servicio de estimados con fotos que usamos. Usted toma fotos del da\u00f1o con su tel\u00e9fono y las env\u00eda por nuestro enlace de CarWise. No tiene que venir al taller para empezar. El estimado con fotos es una primera mirada, y algunos da\u00f1os solo se ven cuando el carro est\u00e1 en el taller. El sitio de CarWise est\u00e1 en ingl\u00e9s. Si prefiere hablarlo, ll\u00e1menos y le ayudamos en espa\u00f1ol."),
-        ("\u00bfPueden ayudarme con mi reclamo de seguro?", "S\u00ed. Le ayudamos con su reclamo, con la compa\u00f1\u00eda de seguros que usted tenga. En Connecticut, usted elige el taller."),
+        ("¿Trabajan con mi compañía de seguros?", "Trabajamos con su compañía de seguros en la reparación. En Connecticut, usted elige el taller."),
         ("\u00bfPueden ayudarme con un carro de alquiler?", "Podemos ayudarle a conseguir un carro de alquiler si lo necesita. La cobertura y el costo dependen de su p\u00f3liza."),
         ("\u00bfHablan espa\u00f1ol?", "S\u00ed. Se habla espa\u00f1ol. Este sitio tiene una versi\u00f3n en espa\u00f1ol de cada p\u00e1gina, y puede llamar al taller al (203) 389-6400."),
         ("\u00bfD\u00f3nde est\u00e1n y cu\u00e1ndo abren?", "465 Derby Ave, West Haven, CT 06516. De lunes a viernes, de 8:00 a.m. a 4:30 p.m. Tel\u00e9fono (203) 389-6400."),
         ("¿Cuánto costará mi reparación si pago yo?", "No publicamos precios, porque cada reparación es distinta. Envíe fotos por CarWise para una primera mirada sin venir al taller, o llame al (203) 389-6400 y pregunte cuánto costará su reparación antes de decidir. Veteranos y militares en servicio activo: 10% de descuento en mano de obra con identificación militar."),
         ("Necesito mi carro para trabajar. ¿Qué pasa mientras está en el taller?", "Díganos cuando llame. Hablamos el plazo cuando sabemos lo que el carro necesita, y podemos ayudarle a conseguir un carro de alquiler si lo necesita. La cobertura y el costo dependen de su póliza."),
-        ("¿Trabajan con carros eléctricos, híbridos o con sensores de asistencia al conductor?", "Llame al (203) 389-6400 y díganos la marca, el modelo y el año. Le diremos claramente si es un trabajo para nosotros."),
+        ("¿Trabajan con carros eléctricos, híbridos o con sensores de asistencia al conductor?", "Reparamos vehículos eléctricos e híbridos en el taller. La calibración de sensores y cámaras se hace a través de un socio de confianza."),
     ]
 
 def faq_schema(items):
@@ -412,36 +412,36 @@ def faq_page(lang):
 def moto(lang):
     if lang == "en":
         title = "Motorcycle Accident Repair in West Haven, CT | New England Collision"
-        desc = "Motorcycle accident repair and insurance claim help in West Haven, CT, for newer bikes under 10 years old. Call within 24 hours of the accident. (203) 389-6400."
-        h, lead = "Motorcycle accident repair, done right.", "Newer bikes, under 10 years old. We help with your insurance claim. Call us within 24 hours of the accident, if you can. We answer the phone Monday to Friday, 8:00 AM to 4:30 PM."
+        desc = "Motorcycle accident repair in West Haven, CT, for newer bikes under 10 years old. We work with your insurance company on the repair. Call within 24 hours of the accident. (203) 389-6400."
+        h, lead = "Motorcycle accident repair, done right.", "Newer bikes, under 10 years old. We work with your insurance company on the repair. Call us within 24 hours of the accident, if you can. We answer the phone Monday to Friday, 8:00 AM to 4:30 PM."
         crumbs = "Motorcycle repair"
         who_ey, who_h = "Who this is for", "You are in the right place if"
         who = ["Your motorcycle was in an accident", "Your bike is under 10 years old", "You are dealing with an insurance claim", "Someone told you your bike may be a total loss"]
         who_p = "Not sure your bike fits? Call and ask. We will tell you plainly."
-        do_ey, do_h = "What we do", "Repair and claim help for your bike"
+        do_ey, do_h = "What we do", "Repair for your bike"
         cards = [
             ("Accident and collision repair", "Frames, fairings and finishes, restored after an accident."),
             ("Paint and color matching", "Color matching for the paint on your bike."),
-            ("Insurance claim help", "We help with your claim, with whatever company you have. You choose the shop."),
-            ("Total loss help", "If your bike may be a total loss, call us with your questions. You do not have to decide anything on the spot. For bikes under 10 years old."),
+            ("Working with your insurance company", "We work with your insurance company on the repair."),
+            ("Total loss help", "If your bike may be a total loss: What matters first is a fair valuation of your car. You can ask your insurance company how they valued it, and take the time you need with your questions. For cars and motorcycles under 10 years old."),
         ]
         first_h, first_p = "Right after the accident", "Get medical help first. If your bike was hurt, do not ride it. Frames, forks, brakes and tires can be damaged in ways you cannot see. Call us at {phone} and tell us where the bike is. We will talk it through."
         more = f'<a href="{FAQ_LINK[lang]}">More questions and answers</a> \u00b7 <a href="/know-your-rights/">Your right to choose the shop</a> \u00b7 <a href="/for-drivers/">After an accident: what to do</a>'
         q_ey = "Questions we hear"
     else:
         title = "Reparaci\u00f3n de motocicletas despu\u00e9s de un accidente en West Haven, CT | New England Collision"
-        desc = "Reparaci\u00f3n de motocicletas despu\u00e9s de un accidente y ayuda con el seguro en West Haven, CT, para motocicletas de menos de 10 a\u00f1os. Llame dentro de las 24 horas. (203) 389-6400."
-        h, lead = "Reparaci\u00f3n de motocicletas despu\u00e9s de un accidente, bien hecha.", "Motocicletas nuevas, de menos de 10 a\u00f1os. Le ayudamos con su reclamo de seguro. Ll\u00e1menos dentro de las 24 horas del accidente, si puede. Contestamos el tel\u00e9fono de lunes a viernes, de 8:00 a.m. a 4:30 p.m."
+        desc = "Reparaci\u00f3n de motocicletas despu\u00e9s de un accidente en West Haven, CT, para motocicletas de menos de 10 a\u00f1os. Trabajamos con su compañía de seguros en la reparación. Llame dentro de las 24 horas. (203) 389-6400."
+        h, lead = "Reparaci\u00f3n de motocicletas despu\u00e9s de un accidente, bien hecha.", "Motocicletas nuevas, de menos de 10 a\u00f1os. Trabajamos con su compañía de seguros en la reparación. Ll\u00e1menos dentro de las 24 horas del accidente, si puede. Contestamos el tel\u00e9fono de lunes a viernes, de 8:00 a.m. a 4:30 p.m."
         crumbs = "Reparaci\u00f3n de motocicletas"
         who_ey, who_h = "Para qui\u00e9n es esto", "Est\u00e1 en el lugar correcto si"
         who = ["Su motocicleta tuvo un accidente", "Su motocicleta tiene menos de 10 a\u00f1os", "Est\u00e1 lidiando con un reclamo de seguro", "Le dijeron que su motocicleta puede ser p\u00e9rdida total"]
         who_p = "\u00bfNo est\u00e1 seguro de que su motocicleta aplique? Llame y pregunte. Se lo decimos claro."
-        do_ey, do_h = "Lo que hacemos", "Reparaci\u00f3n y ayuda con el reclamo para su motocicleta"
+        do_ey, do_h = "Lo que hacemos", "Reparación para su motocicleta"
         cards = [
             ("Reparaci\u00f3n de accidentes y colisiones", "Bastidores, carenados y acabados, restaurados despu\u00e9s de un accidente."),
             ("Pintura e igualaci\u00f3n de color", "Igualaci\u00f3n de color para la pintura de su motocicleta."),
-            ("Ayuda con el reclamo de seguro", "Le ayudamos con su reclamo, con la compa\u00f1\u00eda que usted tenga. Usted elige el taller."),
-            ("Ayuda con p\u00e9rdida total", "Si su motocicleta puede ser p\u00e9rdida total, ll\u00e1menos con sus preguntas. No tiene que decidir nada en el momento. Para motocicletas de menos de 10 a\u00f1os."),
+            ("Trabajamos con su compañía de seguros", "Trabajamos con su compañía de seguros en la reparación."),
+            ("Ayuda con pérdida total", "Si su motocicleta puede ser pérdida total: Lo primero es una valoración justa de su carro. Puede preguntarle a su compañía de seguros cómo lo valoró, y tomarse el tiempo que necesite con sus preguntas. Para carros y motocicletas de menos de 10 años."),
         ]
         first_h, first_p = "Justo despu\u00e9s del accidente", "Primero busque atenci\u00f3n m\u00e9dica. Si su motocicleta qued\u00f3 da\u00f1ada, no la maneje. El bastidor, las horquillas, los frenos y las llantas pueden quedar da\u00f1ados de maneras que no se ven. Llame al {phone} y d\u00edganos d\u00f3nde est\u00e1 la motocicleta. Lo hablamos."
         more = f'<a href="{FAQ_LINK[lang]}">M\u00e1s preguntas y respuestas</a> \u00b7 <a href="/es/know-your-rights/">Su derecho a elegir el taller</a> \u00b7 <a href="/es/for-drivers/">Despu\u00e9s de un accidente: qu\u00e9 hacer</a>'
@@ -474,22 +474,22 @@ def total_loss_page(lang):
     if lang == "en":
         title = "Total Loss Help in West Haven, CT: Cars and Motorcycles Under 10 Years Old | New England Collision"
         desc = "Told your car or motorcycle may be a total loss? Call New England Collision in West Haven, CT, ideally within 24 hours of the accident. We answer the phone Monday to Friday, 8:00 AM to 4:30 PM. (203) 389-6400."
-        h, lead, crumbs = "Told it may be a total loss? Take a breath.", "Call us with your questions. You do not have to decide anything on the spot. We will talk it through in plain English.", "Total loss help"
-        what_h, what_p = "What total loss means", "A total loss is when an insurance company decides a vehicle would cost too much to repair compared with what it is worth. The insurance company makes that call. Hearing the words does not mean you have to decide anything on the spot."
+        h, lead, crumbs = "Told it may be a total loss? Take a breath.", "What matters first is a fair valuation of your car. You can ask your insurance company how they valued it, and take the time you need with your questions. For cars and motorcycles under 10 years old.", "Total loss help"
+        what_h, what_p = "What total loss means", "A total loss is when an insurance company decides a vehicle would cost too much to repair compared with what it is worth. The insurance company makes that call. What matters first is a fair valuation of your car. You can ask your insurance company how they valued it, and take the time you need with your questions."
         who_h, who_p = "Who we help", "Cars and motorcycles under 10 years old. Not sure yours fits? Call and ask."
         now_h = "What to do now"
-        ticks = ["If anyone is hurt, get medical help first.", "Call us within 24 hours of the accident, if you can. We answer the phone Monday to Friday, 8:00 AM to 4:30 PM.", "Tell us what you were told, and which insurance company you have.", "Call us with your questions. You do not have to decide anything on the spot.", "In Connecticut you choose the shop."]
+        ticks = ["If anyone is hurt, get medical help first.", "Call us within 24 hours of the accident, if you can. We answer the phone Monday to Friday, 8:00 AM to 4:30 PM.", "Tell us what you were told, and which insurance company you have.", "What matters first is a fair valuation of your car. You can ask your insurance company how they valued it, and take the time you need with your questions.", "In Connecticut you choose the shop."]
         side_h, side_p = "On your side", "We have your best interest in mind. We are family owned on Derby Ave since 1996, and the owner knows your name."
         qh = "Questions we hear"
         links = f'<a href="/motorcycle-repair/">Motorcycle accident repair</a> \u00b7 <a href="/know-your-rights/">Your right to choose the shop</a> \u00b7 <a href="/faq/">All questions and answers</a>'
     else:
         title = "Ayuda con p\u00e9rdida total en West Haven, CT: carros y motocicletas de menos de 10 a\u00f1os | New England Collision"
         desc = "\u00bfLe dijeron que su carro o su motocicleta puede ser p\u00e9rdida total? Llame a New England Collision en West Haven, CT, de preferencia dentro de las 24 horas del accidente. Contestamos el tel\u00e9fono de lunes a viernes, de 8:00 a.m. a 4:30 p.m. (203) 389-6400."
-        h, lead, crumbs = "\u00bfLe dijeron que puede ser p\u00e9rdida total? Respire.", "Ll\u00e1menos con sus preguntas. No tiene que decidir nada en el momento. Lo hablamos en palabras sencillas.", "Ayuda con p\u00e9rdida total"
-        what_h, what_p = "Qu\u00e9 significa p\u00e9rdida total", "P\u00e9rdida total es cuando una compa\u00f1\u00eda de seguros decide que reparar un veh\u00edculo costar\u00eda demasiado en comparaci\u00f3n con lo que vale. Esa decisi\u00f3n la toma la compa\u00f1\u00eda de seguros. Escuchar esas palabras no significa que tenga que decidir algo en el momento."
+        h, lead, crumbs = "\u00bfLe dijeron que puede ser p\u00e9rdida total? Respire.", "Lo primero es una valoración justa de su carro. Puede preguntarle a su compañía de seguros cómo lo valoró, y tomarse el tiempo que necesite con sus preguntas. Para carros y motocicletas de menos de 10 años.", "Ayuda con p\u00e9rdida total"
+        what_h, what_p = "Qu\u00e9 significa p\u00e9rdida total", "P\u00e9rdida total es cuando una compa\u00f1\u00eda de seguros decide que reparar un veh\u00edculo costar\u00eda demasiado en comparaci\u00f3n con lo que vale. Esa decisi\u00f3n la toma la compa\u00f1\u00eda de seguros. Lo primero es una valoración justa de su carro. Puede preguntarle a su compañía de seguros cómo lo valoró, y tomarse el tiempo que necesite con sus preguntas."
         who_h, who_p = "A qui\u00e9n ayudamos", "Carros y motocicletas de menos de 10 a\u00f1os. \u00bfNo est\u00e1 seguro de que el suyo aplique? Llame y pregunte."
         now_h = "Qu\u00e9 hacer ahora"
-        ticks = ["Si alguien est\u00e1 herido, primero busque atenci\u00f3n m\u00e9dica.", "Ll\u00e1menos dentro de las 24 horas del accidente, si puede. Contestamos el tel\u00e9fono de lunes a viernes, de 8:00 a.m. a 4:30 p.m.", "D\u00edganos lo que le dijeron y qu\u00e9 compa\u00f1\u00eda de seguros tiene.", "Llamenos con sus preguntas. No tiene que decidir nada en el momento.", "En Connecticut, usted elige el taller."]
+        ticks = ["Si alguien est\u00e1 herido, primero busque atenci\u00f3n m\u00e9dica.", "Ll\u00e1menos dentro de las 24 horas del accidente, si puede. Contestamos el tel\u00e9fono de lunes a viernes, de 8:00 a.m. a 4:30 p.m.", "D\u00edganos lo que le dijeron y qu\u00e9 compa\u00f1\u00eda de seguros tiene.", "Lo primero es una valoración justa de su carro. Puede preguntarle a su compañía de seguros cómo lo valoró, y tomarse el tiempo que necesite con sus preguntas.", "En Connecticut, usted elige el taller."]
         side_h, side_p = "De su lado", "Tenemos en mente su mejor inter\u00e9s. Somos de familia, en Derby Ave, desde 1996, y el due\u00f1o conoce su nombre."
         qh = "Preguntas que nos hacen"
         links = f'<a href="/es/motorcycle-repair/">Reparaci\u00f3n de motocicletas</a> \u00b7 <a href="/es/know-your-rights/">Su derecho a elegir el taller</a> \u00b7 <a href="/es/faq/">Todas las preguntas y respuestas</a>'
@@ -510,9 +510,9 @@ def total_loss_page(lang):
 def shop_schema(lang):
     s = dict(SCHEMA_SHOP)
     s["areaServed"] = [{"@type": "City", "name": "West Haven"}, {"@type": "AdministrativeArea", "name": "New Haven County, CT"}]
-    names_en = ["Insurance claim repairs", "Total loss help (cars and motorcycles under 10 years old)", "Collision repair", "Paint and color matching",
+    names_en = ["Repairs after an accident", "Total loss help (cars and motorcycles under 10 years old)", "Collision repair", "Paint and color matching",
          "Frame straightening", "Motorcycle accident repair (bikes under 10 years old)"]
-    names_es = ["Reparaciones por reclamo de seguro", "Ayuda con p\u00e9rdida total (carros y motocicletas de menos de 10 a\u00f1os)", "Reparaci\u00f3n de colisiones",
+    names_es = ["Reparaciones después de un accidente", "Ayuda con p\u00e9rdida total (carros y motocicletas de menos de 10 a\u00f1os)", "Reparaci\u00f3n de colisiones",
          "Pintura e igualaci\u00f3n de color", "Enderezado de bastidor", "Reparaci\u00f3n de motocicletas despu\u00e9s de un accidente (de menos de 10 a\u00f1os)"]
     s["hasOfferCatalog"] = {"@type": "OfferCatalog",
         "name": "Auto body and collision repair" if lang == "en" else "Hojalater\u00eda y reparaci\u00f3n de colisiones",
@@ -527,22 +527,22 @@ def write_llms():
     pages = [p for p, ni, li in PAGES if li and not ni and "accessibility" not in p and not p.startswith("/es/")]
     desc = {
         "/": "Home. Family owned auto body and collision repair on Derby Ave, West Haven, CT, since 1996.",
-        "/for-drivers/": "What to do after an accident: scene checklist, what happens next, rental car, insurance help.",
+        "/for-drivers/": "What to do after an accident: scene checklist, what happens next, rental car. We work with your insurance company on the repair.",
         "/faq/": "Plain answers: what to do after an accident in CT, choosing your shop, total loss, motorcycle repair, CarWise photo estimates.",
         "/total-loss-help/": "Total loss help for cars and motorcycles under 10 years old; call within 24 hours of the accident.",
-        "/motorcycle-repair/": "Motorcycle accident repair and insurance claim help in West Haven for bikes under 10 years old.",
+        "/motorcycle-repair/": "Motorcycle accident repair in West Haven for bikes under 10 years old. We work with your insurance company on the repair.",
         "/know-your-rights/": "In Connecticut you choose the licensed repair shop. Statute citation and plain explanation.",
         "/partners/": "Insurance agents, dealers, fleets and tow drivers: call the shop.",
-        "/services/": "Insurance claim repairs, total loss help, collision repair, paint and frame work.",
+        "/services/": "Repairs after an accident, total loss help, collision repair, paint and frame work.",
         "/auto-body/": "Auto body and collision repair at 465 Derby Ave, West Haven.",
-        "/concierge/": "Insurance claim help.",
+        "/concierge/": "We work with your insurance company on the repair.",
         "/intake/": "Start your repair: call the shop or send photos on CarWise.",
         "/reviews/": "Real Google reviews, quoted exactly.",
         "/contact/": "Phone, address, hours, directions.",
     }
     lines = [
         "# New England Collision", "",
-        "> Family owned auto body and collision repair shop at 465 Derby Ave, West Haven, CT 06516, since 1996. Insurance claim repairs and total loss help for cars and motorcycles under 10 years old. Phone (203) 389-6400. Monday to Friday, 8:00 AM to 4:30 PM. Se habla espa\u00f1ol.", "",
+        "> Family owned auto body and collision repair shop at 465 Derby Ave, West Haven, CT 06516, since 1996. Repairs after an accident and total loss help for cars and motorcycles under 10 years old. Phone (203) 389-6400. Monday to Friday, 8:00 AM to 4:30 PM. Se habla espa\u00f1ol.", "",
         "## Facts you can rely on",
         "- Name: New England Collision (auto body shop, West Haven, Connecticut)",
         f"- Address: {ADDR}", f"- Phone: {PHONE}", "- Hours: Monday to Friday, 8:00 AM to 4:30 PM (closed Saturday and Sunday)",
@@ -568,28 +568,28 @@ def write_llms():
 
 
 TITLE_OVR = {
- "/": ("New England Collision | Auto Body Shop, West Haven, CT", "Family owned auto body and collision repair on Derby Ave, West Haven, CT, since 1996. Insurance claims, total loss help, motorcycles. Call (203) 389-6400."),
- "/for-drivers/": ("After an Accident in CT: What to Do | New England Collision", "A calm checklist for after an accident: what to do at the scene, what happens next, rental car and insurance help. Call (203) 389-6400."),
+ "/": ("New England Collision | Auto Body Shop, West Haven, CT", "Family owned auto body and collision repair on Derby Ave, West Haven, CT, since 1996. We work with your insurance company on the repair. Total loss help, motorcycles. Call (203) 389-6400."),
+ "/for-drivers/": ("After an Accident in CT: What to Do | New England Collision", "A calm checklist for after an accident: what to do at the scene, what happens next, rental car help. We work with your insurance company on the repair. Call (203) 389-6400."),
  "/faq/": ("Accident Questions, Answered | New England Collision", "Plain answers: what to do after an accident in CT, choosing your shop, total loss, motorcycle repair in West Haven, CarWise photo estimates."),
  "/total-loss-help/": ("Total Loss Help in West Haven, CT | New England Collision", "Told your car or motorcycle may be a total loss? Call us, ideally within 24 hours of the accident. We answer the phone Monday to Friday, 8:00 AM to 4:30 PM. Cars and motorcycles under 10 years old. (203) 389-6400."),
- "/motorcycle-repair/": ("Motorcycle Accident Repair, West Haven CT | New England Collision", "Motorcycle accident repair and insurance claim help in West Haven, CT, for bikes under 10 years old. Call within 24 hours of the accident: (203) 389-6400."),
+ "/motorcycle-repair/": ("Motorcycle Accident Repair, West Haven CT | New England Collision", "Motorcycle accident repair in West Haven, CT, for bikes under 10 years old. We work with your insurance company on the repair. Call within 24 hours of the accident: (203) 389-6400."),
  "/know-your-rights/": ("Choose Your Repair Shop in CT | New England Collision", "In Connecticut you choose the licensed repair shop. Your insurance company cannot require a specific shop. Plain words, with the statute. (203) 389-6400."),
  "/partners/": ("Partners: Agents, Dealers, Fleets, Tow | New England Collision", "Insurance agents, dealers, fleets and tow drivers: how to reach New England Collision in West Haven, CT. Call the shop at (203) 389-6400."),
- "/services/": ("Collision Repair Services, West Haven CT | New England Collision", "Insurance claim repairs, total loss help, motorcycle accident repair, collision repair, paint and frame work in West Haven, CT. Call (203) 389-6400."),
+ "/services/": ("Collision Repair Services, West Haven CT | New England Collision", "Repairs after an accident, total loss help, motorcycle accident repair, collision repair, paint and frame work in West Haven, CT. Call (203) 389-6400."),
  "/auto-body/": ("Collision Repair on Derby Ave, West Haven | New England Collision", "Collision repair, computerized paint matching and frame straightening in West Haven, CT. Family owned since 1996. Call (203) 389-6400."),
- "/concierge/": ("Insurance and Rental Help, West Haven | New England Collision", "Help with your insurance claim from New England Collision in West Haven, CT. Call (203) 389-6400."),
+ "/concierge/": ("Insurance and Rental Help, West Haven | New England Collision", "We work with your insurance company on the repair. New England Collision in West Haven, CT. Call (203) 389-6400."),
  "/contact/": ("Contact and Directions | New England Collision, West Haven", "Call (203) 389-6400, visit 465 Derby Ave, West Haven, CT 06516, or start a photo estimate on CarWise. Monday to Friday, 8:00 AM to 4:30 PM."),
  "/reviews/": ("Customer Reviews, 4.7 Stars on Google | New England Collision", "Real Google reviews from drivers in West Haven, CT, quoted exactly as written. 4.7 stars on Google. Leave your own review in one tap."),
  "/es/": ("Taller de hojalater\u00eda en West Haven, CT | New England Collision", "Taller de hojalater\u00eda y colisiones de familia en Derby Ave, West Haven, CT, desde 1996. Seguro, p\u00e9rdida total, motocicletas. Se habla espa\u00f1ol. (203) 389-6400"),
- "/es/for-drivers/": ("Despu\u00e9s de un accidente en CT: qu\u00e9 hacer | New England Collision", "Una lista calmada para despu\u00e9s de un accidente de carro: qu\u00e9 hacer, qu\u00e9 sigue, auto de alquiler y ayuda con el seguro. Llame al (203) 389-6400."),
+ "/es/for-drivers/": ("Despu\u00e9s de un accidente en CT: qu\u00e9 hacer | New England Collision", "Una lista calmada para despu\u00e9s de un accidente de carro: qu\u00e9 hacer, qu\u00e9 sigue, auto de alquiler. Trabajamos con su compañía de seguros en la reparación. Llame al (203) 389-6400."),
  "/es/faq/": ("Preguntas sobre accidentes en CT | New England Collision", "Respuestas claras: qu\u00e9 hacer despu\u00e9s de un accidente de carro en CT, elegir su taller, p\u00e9rdida total, motocicletas y CarWise. (203) 389-6400."),
  "/es/total-loss-help/": ("Ayuda con p\u00e9rdida total, West Haven CT | New England Collision", "\u00bfLe dijeron que su carro o motocicleta puede ser p\u00e9rdida total? Llame, de preferencia dentro de las 24 horas del accidente. Contestamos el tel\u00e9fono de lunes a viernes, de 8:00 a.m. a 4:30 p.m. (203) 389-6400."),
- "/es/motorcycle-repair/": ("Reparaci\u00f3n de motocicletas, West Haven CT | New England Collision", "Reparaci\u00f3n de motocicletas despu\u00e9s de un accidente y ayuda con el seguro en West Haven, CT, para motos de menos de 10 a\u00f1os. (203) 389-6400."),
+ "/es/motorcycle-repair/": ("Reparaci\u00f3n de motocicletas, West Haven CT | New England Collision", "Reparaci\u00f3n de motocicletas despu\u00e9s de un accidente en West Haven, CT, para motos de menos de 10 a\u00f1os. Trabajamos con su compañía de seguros en la reparación. (203) 389-6400."),
  "/es/know-your-rights/": ("Elija su taller de reparaci\u00f3n en CT | New England Collision", "En Connecticut usted elige el taller de reparaci\u00f3n con licencia. Su compa\u00f1\u00eda de seguros no puede exigirle uno. Llame al (203) 389-6400."),
  "/es/partners/": ("Socios: agentes, flotas, gr\u00faas | New England Collision", "Agentes de seguros, concesionarios, flotas y conductores de gr\u00faa: c\u00f3mo comunicarse con New England Collision en West Haven, CT. (203) 389-6400."),
- "/es/services/": ("Servicios de hojalater\u00eda, West Haven CT | New England Collision", "Reparaciones por reclamo de seguro, p\u00e9rdida total, motocicletas, colisiones, pintura y bastidor en West Haven, CT. Llame al (203) 389-6400."),
+ "/es/services/": ("Servicios de hojalater\u00eda, West Haven CT | New England Collision", "Reparaciones después de un accidente, p\u00e9rdida total, motocicletas, colisiones, pintura y bastidor en West Haven, CT. Llame al (203) 389-6400."),
  "/es/auto-body/": ("Reparaci\u00f3n de carros y choques, West Haven | New England Collision", "Reparaci\u00f3n de colisiones, igualaci\u00f3n de pintura y enderezado de bastidor en West Haven, CT. De familia, desde 1996. Llame al (203) 389-6400."),
- "/es/concierge/": ("Ayuda con seguro y alquiler | New England Collision, West Haven", "Ayuda con su reclamo de seguro en New England Collision, West Haven, CT. Llame al (203) 389-6400."),
+ "/es/concierge/": ("Ayuda con seguro y alquiler | New England Collision, West Haven", "Trabajamos con su compañía de seguros en la reparación. New England Collision, West Haven, CT. Llame al (203) 389-6400."),
  "/es/contact/": ("Contacto | New England Collision, 465 Derby Ave, West Haven CT", "Llame al (203) 389-6400, vis\u00edtenos en 465 Derby Ave, West Haven, CT 06516, o comience un estimado con fotos en CarWise. Se habla espa\u00f1ol."),
  "/es/reviews/": ("Rese\u00f1as de clientes, 4.7 estrellas | New England Collision", "Rese\u00f1as reales de Google de conductores de West Haven, CT, citadas tal como fueron escritas. 4.7 estrellas en Google."),
 }
@@ -728,10 +728,10 @@ def home(lang):
         h1 = "You are in the right place."
         lead = "Relax. It was an accident. Family owned on Derby Ave since 1996. The owner knows your name and your repair."
         locked = "Auto body. And only Auto Body. For 3 decades.<br>Independent. Your car, your rights, your call."
-        chips = ["4.7 stars on Google (228 reviews)", "Help with any insurance company", "Rental car help if you need one", "Photo estimates from your phone", "Se habla espanol"]
+        chips = ["4.7 stars on Google (228 reviews)", "We work with your insurance company on the repair.", "Rental car help if you need one", "Photo estimates from your phone", "Se habla espanol"]
         say_ey, say_h, on_g = "What drivers say", "Real Google reviews, word for word", "on Google"
         ind_ey, ind_h = "Family owned since 1996", "We work for you, not for an insurance company or shareholders."
-        ind_p = "The owner knows your name and your repair. We help with your claim, with whatever insurance company you have. In Connecticut, you choose the shop."
+        ind_p = "The owner knows your name and your repair. We work with your insurance company on the repair. In Connecticut, you choose the shop."
         rights_btn = "Your right to choose the shop"
         vet_h, vet_p = "Veterans and active military: 10% off labor", "Show your military ID. The discount applies to labor only."
         visit_h, addr_l, hours_l, phone_l, call_l = "Visit or call", "Address", "Hours", "Phone", "Call"
@@ -743,10 +743,10 @@ def home(lang):
         h1 = "Esta en el lugar correcto."
         lead = "Relájese. Fue un accidente. De familia, en Derby Ave, desde 1996. El dueño conoce su nombre y su reparación."
         locked = "Hojalatería. Y solo hojalatería. Por 3 décadas.<br>Independiente. Su carro, sus derechos, su decisión."
-        chips = ["4.7 estrellas en Google (228 reseñas)", "Ayuda con cualquier compañía de seguros", "Ayuda con carro de alquiler si lo necesita", "Estimados con fotos desde su teléfono", "Se habla español"]
+        chips = ["4.7 estrellas en Google (228 reseñas)", "Trabajamos con su compañía de seguros en la reparación.", "Ayuda con carro de alquiler si lo necesita", "Estimados con fotos desde su teléfono", "Se habla español"]
         say_ey, say_h, on_g = "Lo que dicen los conductores", "Reseñas reales de Google, palabra por palabra", "en Google"
         ind_ey, ind_h = "De familia, desde 1996", "Trabajamos para usted, no para una compañía de seguros ni para accionistas."
-        ind_p = "El dueño conoce su nombre y su reparación. Le ayudamos con su reclamo, con la compañía de seguros que usted tenga. En Connecticut, usted elige el taller."
+        ind_p = "El dueño conoce su nombre y su reparación. Trabajamos con su compañía de seguros en la reparación. En Connecticut, usted elige el taller."
         rights_btn = "Su derecho a elegir el taller"
         vet_h, vet_p = "Veteranos y militares en servicio activo: 10% de descuento en mano de obra", "Presente su identificacion militar. El descuento aplica solo a la mano de obra."
         visit_h, addr_l, hours_l, phone_l, call_l = "Visitenos o llame", "Direccion", "Horario", "Telefono", "Llamar"
@@ -798,7 +798,7 @@ def drivers(lang):
     rgt = (pre + "/know-your-rights/") if pre else "/know-your-rights/"
     if lang == "en":
         title = "After an Accident in West Haven, CT: What to Do Next | New England Collision"
-        desc = "Take a breath. A simple checklist, what happens next, and how we help with insurance and a rental. We have your best interest in mind. Call (203) 389-6400."
+        desc = "Take a breath. A simple checklist, what happens next, rental help, and how we work with your insurance company. We have your best interest in mind. Call (203) 389-6400."
         h, lead = "Take a breath. Here is what to do.", "You do not have to figure this out alone. We have your best interest in mind. Call us, or send photos."
         scene_h, scene_p = "Right now, at the scene", "General safety steps most drivers can follow. This is not legal advice."
         ticks = [
@@ -814,7 +814,7 @@ def drivers(lang):
         next_h = "What happens next"
         steps = [
             ("You call our shop or send photos", f"Call {PHONE}, or send photos on CarWise from your phone, any time. You do not need to drive in to start."),
-            ("We help with your insurance claim", "We have your best interest in mind. You are not doing it alone. We still help with the claim, with whatever company you have."),
+            ("We work with your insurance company on the repair", "We have your best interest in mind. You are not doing it alone. Insurance inspections are done inside our shop."),
             ("We look at the car", "Photos are a first look. Some damage only shows up once the car is at the shop. Insurance inspections are done inside our shop."),
             ("We help you into a rental car if needed", "Coverage and cost depend on your policy."),
             ("We repair your car", "Collision repair, computerized paint matching and frame work at our shop."),
@@ -823,11 +823,11 @@ def drivers(lang):
         run_h, run_ey = "Questions that come up, and what to know.", "You are allowed to choose"
         rows = [
             ("Which shop do I use?", "In Connecticut you choose the licensed repair shop. Your insurance company cannot require a specific shop."),
-            ("Photo estimates", "Photos show what a camera sees. If more damage turns up at the shop, we help sort that out with your insurance company."),
-            ("Questions about the claim?", "Call our shop and we will talk it through."),
+            ("Photo estimates", "Photos show what a camera sees. If more damage turns up at the shop, we will tell you what we found."),
+            ("Questions about the claim?", "Call our shop."),
         ]
         rent_h, rent_p = "Rental car", "We can help you get into a rental car if you need one. Coverage and cost depend on your policy."
-        ins_h, ins_p = "Insurance help", "We help with your claim. Whatever insurance company you have, you can choose us. We have your best interest in mind."
+        ins_h, ins_p = "Working with your insurance company", "We work with your insurance company on the repair. In Connecticut you choose the shop. We have your best interest in mind."
         people, faq_h, crumbs = "People who came to us", "Questions we hear", "For drivers"
         faq = [
             ("What should I do first after a car accident?", "Make sure everyone is safe and call 911 if anyone is hurt. Then call us at (203) 389-6400. We will walk you through the next steps."),
@@ -838,7 +838,7 @@ def drivers(lang):
         share_t, now, simple, choose = "What to do after an accident | New England Collision", "Right now", "A simple path", "Your right to choose"
     else:
         title = "Despues de un accidente en West Haven, CT: que hacer | New England Collision"
-        desc = "Respire. Una lista sencilla, que sigue y como le ayudamos con el seguro y un auto de alquiler. Tenemos en mente su mejor interes. Llame al (203) 389-6400."
+        desc = "Respire. Una lista sencilla, qué sigue, ayuda con un auto de alquiler, y cómo trabajamos con su compañía de seguros. Tenemos en mente su mejor interes. Llame al (203) 389-6400."
         h, lead = "Respire. Aqui esta que hacer.", "No tiene que resolverlo solo o sola. Tenemos en mente su mejor interes. Llamenos, o envie fotos."
         scene_h, scene_p = "Ahora mismo, en el lugar del accidente", "Pasos generales de seguridad que la mayoria de los conductores puede seguir. Esto no es asesoria legal."
         ticks = [
@@ -854,7 +854,7 @@ def drivers(lang):
         next_h = "Que sigue"
         steps = [
             ("Usted llama a nuestro taller o envía fotos", f"Llame al {PHONE}, o envíe fotos por CarWise desde su teléfono, a cualquier hora. No tiene que venir al taller para empezar."),
-            ("Le ayudamos con su reclamo de seguro", "Tenemos en mente su mejor interes. No lo hace solo o sola. Aun asi le ayudamos con el reclamo, con la compania que usted tenga."),
+            ("Trabajamos con su compañía de seguros en la reparación", "Tenemos en mente su mejor interes. No lo hace solo o sola. Las inspecciones del seguro se hacen dentro de nuestro taller."),
             ("Revisamos el carro", "Las fotos son una primera mirada. Algunos daños solo se ven cuando el carro está en el taller. Las inspecciones del seguro se hacen dentro de nuestro taller."),
             ("Le ayudamos con un auto de alquiler si lo necesita", "La cobertura y el costo dependen de su poliza."),
             ("Reparamos su auto", "Reparacion de colisiones, igualacion computarizada de pintura y trabajo de bastidor en nuestro taller."),
@@ -863,11 +863,11 @@ def drivers(lang):
         run_h, run_ey = "Preguntas que surgen, y lo que debe saber.", "Usted puede elegir"
         rows = [
             ("¿Qué taller uso?", "En Connecticut usted elige el taller de reparación con licencia. Su compañía de seguros no puede exigirle un taller específico."),
-            ("Estimados con fotos", "Las fotos muestran lo que ve una cámara. Si aparece más daño en el taller, le ayudamos a resolverlo con su compañía de seguros."),
-            ("¿Preguntas sobre el reclamo?", "Llame a nuestro taller y lo hablamos."),
+            ("Estimados con fotos", "Las fotos muestran lo que ve una cámara. Si aparece más daño en el taller, le diremos lo que encontramos."),
+            ("¿Preguntas sobre el reclamo?", "Llame a nuestro taller."),
         ]
         rent_h, rent_p = "Auto de alquiler", "Podemos ayudarle a conseguir un auto de alquiler si lo necesita. La cobertura y el costo dependen de su poliza."
-        ins_h, ins_p = "Ayuda con el seguro", "Le ayudamos con su reclamo. Cualquiera que sea su compania de seguros, usted puede elegirnos. Tenemos en mente su mejor interes."
+        ins_h, ins_p = "Trabajamos con su compañía de seguros", "Trabajamos con su compañía de seguros en la reparación. En Connecticut, usted elige el taller. Tenemos en mente su mejor interes."
         people, faq_h, crumbs = "Personas que vinieron a nosotros", "Preguntas que nos hacen", "Para conductores"
         faq = [
             ("Que debo hacer primero despues de un accidente?", "Asegurese de que todos esten bien y llame al 911 si alguien esta lastimado. Luego llamenos al (203) 389-6400. Le guiamos en los siguientes pasos."),
@@ -966,9 +966,9 @@ def autobody(lang):
         h, lead = "You are in good hands.", "Family owned on Derby Ave since 1996. The owner knows your name and your repair. From a scratch to major collision damage."
         intro_h, intro = "Your shop in West Haven", "New England Collision is a full-service auto body and collision repair shop. We have served drivers across West Haven and New Haven County since 1996. We use computerized paint matching and mixing, and we straighten frames after a hard hit."
         p2 = "From the first call to the day we hand you the keys, we are here to help. If your vehicle was in an accident, call us and we help from there. We work for you."
-        why, ticks = "Why drivers choose us", ["Family owned on Derby Ave since 1996", "The owner knows your name and your repair", "We work for you, not private equity or shareholders", "Help with your insurance claim, with whatever company you have", "Se habla espanol"]
+        why, ticks = "Why drivers choose us", ["Family owned on Derby Ave since 1996", "The owner knows your name and your repair", "We work for you, not private equity or shareholders", "We work with your insurance company on the repair.", "Se habla espanol"]
         faq = [
-            ("What should I do first after a car accident?", "Call us at (203) 389-6400. We will walk you through the next steps, including your insurance claim."),
+            ("What should I do first after a car accident?", "Call us at (203) 389-6400. We will walk you through the next steps. We work with your insurance company on the repair."),
             ("Can I choose my own shop?", "Yes. In Connecticut you have the right to choose the licensed repair shop where the damage to your motor vehicle will be repaired."),
             ("Can you match my car's paint?", "We use computerized paint matching and mixing systems so the repair blends with the rest of your car."),
             ("How long will my repair take?", "Every repair is different. We talk through the timeline with you once we know what the car needs."),
@@ -980,9 +980,9 @@ def autobody(lang):
         h, lead = "Esta en buenas manos.", "De familia, en Derby Ave, desde 1996. El dueno conoce su nombre y su reparacion. Desde un rayon hasta un choque mayor."
         intro_h, intro = "Su taller en West Haven", "New England Collision es un taller completo de hojalateria y colisiones. Atendemos a conductores de West Haven y el condado de New Haven desde 1996. Usamos igualacion y mezcla computarizada de pintura, y enderezamos el bastidor despues de un golpe fuerte."
         p2 = "Desde la primera llamada hasta el dia en que le entregamos las llaves, estamos para ayudarle. Si su vehiculo estuvo en un accidente, llámenos y desde ahí le ayudamos. Trabajamos para usted."
-        why, ticks = "Por que nos eligen", ["De familia, en Derby Ave, desde 1996", "El dueno conoce su nombre y su reparacion", "Trabajamos para usted, no para el capital privado ni para accionistas", "Ayuda con su reclamo de seguro, con la compania que usted tenga", "Se habla espanol"]
+        why, ticks = "Por que nos eligen", ["De familia, en Derby Ave, desde 1996", "El dueno conoce su nombre y su reparacion", "Trabajamos para usted, no para el capital privado ni para accionistas", "Trabajamos con su compañía de seguros en la reparación.", "Se habla espanol"]
         faq = [
-            ("Que debo hacer primero despues de un accidente?", "Llamenos al (203) 389-6400. Le guiamos en los siguientes pasos, incluido su reclamo de seguro."),
+            ("Que debo hacer primero despues de un accidente?", "Llamenos al (203) 389-6400. Le guiamos en los siguientes pasos. Trabajamos con su compañía de seguros en la reparación."),
             ("Puedo elegir mi propio taller?", "Si. En Connecticut tiene derecho a elegir el taller de reparacion con licencia donde se reparara el dano de su vehiculo de motor."),
             ("Pueden igualar la pintura de mi auto?", "Usamos sistemas de igualacion y mezcla computarizada de pintura para que la reparacion se integre con el resto del auto."),
             ("Cuanto tardara mi reparacion?", "Cada reparacion es distinta. Hablamos el plazo con usted cuando sabemos lo que el auto necesita."),
@@ -1009,30 +1009,34 @@ def autobody(lang):
 def services(lang):
     if lang == "en":
         title, desc = "Auto Body Repair Services in West Haven, CT | New England Collision", "Collision repair, paint and color matching, frame straightening, insurance help in West Haven, CT. Call (203) 389-6400."
-        h, lead = "What we can help you with", "Insurance claim repairs, total loss help, motorcycle accident repair, collision repair, paint and frame work."
+        h, lead = "What we can help you with", "Repairs after an accident, total loss help, motorcycle accident repair, collision repair, paint and frame work."
         intro = "At New England Collision, we aim to take good care of you from the first call to the day we hand back your repaired vehicle. If your vehicle was in an accident, call us and we help from there."
         cards = [
-            ("Insurance claim repairs", "We repair your car or motorcycle and help with your claim, with whatever company you have. We have your best interest in mind."),
-            ("Total loss help", "Told your car or motorcycle may be a total loss? Call us with your questions. You do not have to decide anything on the spot. For cars and motorcycles under 10 years old."),
+            ("Repairs after an accident", "We repair your car or motorcycle. We work with your insurance company on the repair."),
+            ("Total loss help", "Told your car or motorcycle may be a total loss? What matters first is a fair valuation of your car. You can ask your insurance company how they valued it, and take the time you need with your questions. For cars and motorcycles under 10 years old."),
             ("Motorcycle accident repair", "Newer bikes, under 10 years old. Frames, fairings and finishes, restored after an accident."),
             ("Collision repair", "From the smallest scratch to major collision damage."),
             ("Paint and color matching", "Computerized paint matching and mixing."),
             ("Frame straightening", "Frame work after a hard hit."),
+            ("EVs and hybrids", "We repair EVs and hybrids in house."),
+            ("Sensors and cameras", "Sensor and camera calibration is done through a trusted partner."),
             ("Headlight buffing", "Hazy or yellowed headlights. Walk-ins welcome, Monday to Friday, 8:00 AM to 4:30 PM."),
         ]
         more = f'<a href="{pref(lang)+"/auto-body/" if pref(lang) else "/auto-body/"}">Read more about our auto body repair</a> · <a href="{pref(lang)+"/intake/" if pref(lang) else "/intake/"}">Start your repair</a>'
         crumbs = "Services"
     else:
-        title, desc = "Servicios de hojalateria en West Haven, CT | New England Collision", "Reparaciones por reclamo de seguro, ayuda con pérdida total, motocicletas, colisiones, pintura y trabajo de bastidor en West Haven, CT. Llame al (203) 389-6400."
-        h, lead = "En qué podemos ayudarle", "Reparaciones por reclamo de seguro, ayuda con pérdida total, reparación de motocicletas, reparación de colisiones, pintura y trabajo de bastidor."
+        title, desc = "Servicios de hojalateria en West Haven, CT | New England Collision", "Reparaciones después de un accidente, ayuda con pérdida total, motocicletas, colisiones, pintura y trabajo de bastidor en West Haven, CT. Llame al (203) 389-6400."
+        h, lead = "En qué podemos ayudarle", "Reparaciones después de un accidente, ayuda con pérdida total, reparación de motocicletas, reparación de colisiones, pintura y trabajo de bastidor."
         intro = "En New England Collision, queremos cuidarle bien desde la primera llamada hasta el dia en que le devolvemos su vehiculo reparado. Si su vehiculo estuvo en un accidente, llámenos y desde ahí le ayudamos."
         cards = [
-            ("Reparaciones por reclamo de seguro", "Reparamos su carro o su motocicleta y le ayudamos con su reclamo, con la compania que usted tenga. Tenemos en mente su mejor interes."),
-            ("Ayuda con perdida total", "\u00bfLe dijeron que su carro o su motocicleta puede ser perdida total? Llamenos con sus preguntas. No tiene que decidir nada en el momento. Para carros y motocicletas de menos de 10 a\u00f1os."),
+            ("Reparaciones después de un accidente", "Reparamos su carro o su motocicleta. Trabajamos con su compañía de seguros en la reparación."),
+            ("Ayuda con perdida total", "Lo primero es una valoración justa de su carro. Puede preguntarle a su compañía de seguros cómo lo valoró, y tomarse el tiempo que necesite con sus preguntas. Para carros y motocicletas de menos de 10 años."),
             ("Reparacion de motocicletas", "Motocicletas nuevas, de menos de 10 a\u00f1os. Bastidores, carenados y acabados, restaurados despues de un accidente."),
             ("Reparacion de colisiones", "Desde el rayon mas pequeno hasta un choque mayor."),
             ("Pintura e igualacion de color", "Igualacion y mezcla computarizada de pintura."),
             ("Enderezado de bastidor", "Trabajo de bastidor despues de un golpe fuerte."),
+            ("Eléctricos e híbridos", "Reparamos vehículos eléctricos e híbridos en el taller."),
+            ("Sensores y cámaras", "La calibración de sensores y cámaras se hace a través de un socio de confianza."),
             ("Pulido de faros", "Faros opacos o amarillentos. Puede venir sin cita, de lunes a viernes, de 8:00 a.m. a 4:30 p.m."),
         ]
         more = '<a href="/es/auto-body/">Mas sobre nuestra hojalateria</a> · <a href="/es/intake/">Comience su reparacion</a>'
@@ -1050,17 +1054,17 @@ def services(lang):
 
 def concierge(lang):
     if lang == "en":
-        title, desc = "Concierge Help in West Haven, CT: Insurance | New England Collision", "Help with your insurance claim from New England Collision in West Haven, CT. Call (203) 389-6400."
+        title, desc = "Concierge Help in West Haven, CT: Insurance | New England Collision", "We work with your insurance company on the repair. New England Collision in West Haven, CT. Call (203) 389-6400."
         h, lead = "We will help you from the first call.", "If your vehicle was in an accident, call us and we help from there."
         intro_h, intro = "You can expect extra care", "Call us and we will help you from the first call."
-        ticks = ["Help with your insurance claim, with whatever company you have"]
+        ticks = ["We work with your insurance company on the repair."]
         good, good_p, rel, crumbs = "Good to know", "Rental coverage and cost depend on your insurance policy. Call us and we will talk it through.", "Related", "Concierge"
         rel_links = f'<a href="{pref(lang)+"/for-drivers/" if pref(lang) else "/for-drivers/"}">What happens next, step by step</a> · <a href="{pref(lang)+"/know-your-rights/" if pref(lang) else "/know-your-rights/"}">Your right to choose the shop</a> · <a href="{pref(lang)+"/intake/" if pref(lang) else "/intake/"}">Start your repair</a>'
     else:
-        title, desc = "Ayuda de conserjeria en West Haven, CT: seguro y alquiler | New England Collision", "Ayuda con su reclamo de seguro en New England Collision, West Haven, CT. Llame al (203) 389-6400."
+        title, desc = "Ayuda de conserjeria en West Haven, CT: seguro y alquiler | New England Collision", "Trabajamos con su compañía de seguros en la reparación. New England Collision, West Haven, CT. Llame al (203) 389-6400."
         h, lead = "Le ayudamos desde la primera llamada.", "Si su vehiculo estuvo en un accidente, llámenos y desde ahí le ayudamos."
         intro_h, intro = "Puede esperar un cuidado extra", "Llámenos y le ayudamos desde la primera llamada."
-        ticks = ["Ayuda con su reclamo de seguro, con la compania que usted tenga"]
+        ticks = ["Trabajamos con su compañía de seguros en la reparación."]
         good, good_p, rel, crumbs = "Bueno saberlo", "La cobertura y el costo del alquiler dependen de su poliza. Llamenos y lo hablamos.", "Relacionado", "Conserjeria"
         rel_links = '<a href="/es/for-drivers/">Que sigue, paso a paso</a> · <a href="/es/know-your-rights/">Su derecho a elegir el taller</a> · <a href="/es/intake/">Comience su reparacion</a>'
     ticks_h = "".join(f"<li>{t}</li>" for t in ticks)
@@ -1081,14 +1085,14 @@ def rights(lang):
         h, lead = "You choose the shop.", "We have your best interest in mind. Here is what that means, in plain words."
         plain_l = "In plain words."
         law = "You have the right to choose the licensed repair shop where the damage to your motor vehicle will be repaired."
-        p1 = "Your insurance company cannot require you to use a specific repair shop. You choose, not the insurance company. We still help with your claim, with whatever company you have. We just do not forget who we work for: you."
+        p1 = "Your insurance company cannot require you to use a specific repair shop. You choose, not the insurance company. We work with your insurance company on the repair. We just do not forget who we work for: you."
         src = f'Source: Connecticut General Statutes Sec. 38a-354. <a href="{STATUTE}" rel="noopener" target="_blank">Read the statute</a>. This page is general information, not legal advice. Questions about your policy? The <a href="{CID}" rel="noopener" target="_blank">Connecticut Insurance Department</a> is the state insurance regulator.'
         skip_h, skip = "Call first, then decide.", "Photos only show what a camera sees. If you call us first, we can help from the start."
         qh, crumbs, share_t, cw_h = "5 questions to ask any body shop", "Know your rights", "Know your rights after an accident in Connecticut", "Ready when you are."
         qs = [
             ("What is covered on the work?", "Ask them to explain it, and ask for it in writing."),
             ("Do they have a good reputation?", f'Check online reviews. <a href="{pref(lang)+"/reviews/" if pref(lang) else "/reviews/"}">Read ours</a>.'),
-            ("What services do they offer?", "Ask about help with a rental car and with your claim."),
+            ("What services do they offer?", "Ask about help with a rental car, and whether they work with your insurance company on the repair."),
             ("Do they work in your best interest?", "We have your best interest in mind."),
             ("Do they communicate the way you prefer?", "Phone calls or texts. Ask how you will be kept up to date."),
         ]
@@ -1097,14 +1101,14 @@ def rights(lang):
         h, lead = "Usted elige el taller.", "Tenemos en mente su mejor interes. Esto es lo que significa, en palabras sencillas."
         plain_l = "En palabras sencillas."
         law = "Usted tiene derecho a elegir el taller de reparacion con licencia donde se reparara el dano de su vehiculo de motor."
-        p1 = "Su compania de seguros no puede exigirle que use un taller especifico. Usted elige, no la compania de seguros. Aun asi le ayudamos con su reclamo, con la compania que usted tenga. Solo que no olvidamos para quien trabajamos: para usted."
+        p1 = "Su compania de seguros no puede exigirle que use un taller especifico. Usted elige, no la compania de seguros. Trabajamos con su compañía de seguros en la reparación. Solo que no olvidamos para quien trabajamos: para usted."
         src = f'Fuente: Estatutos Generales de Connecticut, seccion 38a-354. <a href="{STATUTE}" rel="noopener" target="_blank">Lea el estatuto</a> (texto oficial en ingles). Esta pagina es informacion general, no asesoria legal. \u00bfPreguntas sobre su poliza? El <a href="{CID}" rel="noopener" target="_blank">Departamento de Seguros de Connecticut</a> (en ingles) es el regulador estatal de seguros. El parrafo en negrita es una traduccion al espanol del texto que usamos del estatuto.'
         skip_h, skip = "Llame primero, luego decida.", "Las fotos solo muestran lo que ve una camara. Si nos llama primero, podemos ayudarle desde el inicio."
         qh, crumbs, share_t, cw_h = "5 preguntas para cualquier taller", "Conozca sus derechos", "Conozca sus derechos despues de un accidente en Connecticut", "Cuando usted este listo."
         qs = [
             ("Que cubre el trabajo?", "Pida que se lo expliquen, y pidalo por escrito."),
             ("Tienen buena reputacion?", 'Revise las resenas en linea. <a href="/es/reviews/">Lea las nuestras</a>.'),
-            ("Que servicios ofrecen?", "Pregunte por la ayuda con un auto de alquiler y con su reclamo."),
+            ("Que servicios ofrecen?", "Pregunte por la ayuda con un auto de alquiler, y si trabajan con su compañía de seguros en la reparación."),
             ("Trabajan en su mejor interes?", "Tenemos en mente su mejor interes."),
             ("Se comunican como usted prefiere?", "Llamadas o mensajes de texto. Pregunte como lo mantendran al tanto."),
         ]
