@@ -2,7 +2,7 @@
 """Static build for the NEC site rebuild. Output: ../site/. Verified facts only (see ../REPORT.md)."""
 import re, json, html, shutil, pathlib, datetime
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-OUT = ROOT / "site"
+import os; OUT = pathlib.Path(os.environ.get("NEC_OUT", str(ROOT / "site")))  # v2: NEC_OUT lets the build target a temp dir
 SRC = pathlib.Path(__file__).resolve().parent
 DOMAIN = "https://necollision.com"
 PHONE = "(203) 389-6400"; TEL = "tel:+12033896400"
@@ -238,6 +238,84 @@ def independent_block(lang):
 M_LINK = {"en": "/motorcycle-repair/", "es": "/es/motorcycle-repair/"}
 FAQ_LINK = {"en": "/faq/", "es": "/es/faq/"}
 
+
+# ---------------- v2 (Dec 2 2026 night): what happens next + straight answers. Verified facts only. ----------------
+SVC_LINK = {"en": "/services/", "es": "/es/services/"}
+RGT_LINK = {"en": "/know-your-rights/", "es": "/es/know-your-rights/"}
+TL_LINK = {"en": "/total-loss-help/", "es": "/es/total-loss-help/"}
+
+def next_steps(lang, intro=True, sec_cls="", sec_id="next", btns=True):
+    """Four plain steps. Sources: current site (CarWise, rental help, timeline line, 24 hour line), Joe Nov 23 (inspections inside the shop)."""
+    if lang == "en":
+        ey, h = "What happens next", "Four simple steps. We help from the first call."
+        p = "If you can, call within 24 hours of the accident. If anyone is hurt, call 911 first."
+        steps = [
+            ("Call us or send photos", f'Call <a href="{TEL}">{PHONE}</a>, Monday to Friday, 8:00 AM to 4:30 PM. Or send photos on CarWise from your phone, any time. You do not need to drive in to start.'),
+            ("We help with your insurance claim", "With whatever insurance company you have. Insurance inspections are done inside our shop."),
+            ("A rental car, if you need one", "We can help you get into a rental car. Coverage and cost depend on your policy."),
+            ("We repair it and hand you the keys", "Every repair is different, so we talk through the timeline with you once we know what the car needs."),
+        ]
+    else:
+        ey, h = "Lo que sigue", "Cuatro pasos sencillos. Le ayudamos desde la primera llamada."
+        p = "Si puede, llame dentro de las 24 horas del accidente. Si alguien está herido, llame primero al 911."
+        steps = [
+            ("Llámenos o envíe fotos", f'Llame al <a href="{TEL}">{PHONE}</a>, de lunes a viernes, de 8:00 a.m. a 4:30 p.m. O envíe fotos por CarWise desde su teléfono, a cualquier hora. No tiene que venir al taller para empezar. El sitio de CarWise está en inglés. Si llama, le ayudamos en español.'),
+            ("Le ayudamos con su reclamo de seguro", "Con la compañía de seguros que usted tenga. Las inspecciones del seguro se hacen dentro de nuestro taller."),
+            ("Un carro de alquiler, si lo necesita", "Podemos ayudarle a conseguir un carro de alquiler. La cobertura y el costo dependen de su póliza."),
+            ("Reparamos su carro y le entregamos las llaves", "Cada reparación es distinta, así que hablamos el plazo con usted cuando sabemos lo que el carro necesita."),
+        ]
+    li = "".join(f"<li><b>{a}</b>{b}</li>" for a, b in steps)
+    cls = f' class="{sec_cls}"' if sec_cls else ""
+    return f"""
+<section{cls} id="{sec_id}"><div class="wrap">
+<p class="eyebrow">{ey}</p><h2>{h}</h2>
+{('<p>' + p + '</p>') if intro else ''}
+<ol class="steps">{li}</ol>
+{('<div class="btns">' + call_btn(lang, "btn btn-red") + carwise_btn(lang, cls="btn btn-out") + '</div>') if btns else ''}
+</div></section>"""
+
+def answers_block(lang, sec_cls="alt", sec_id="answers"):
+    """Plain answers for cost, rideshare and work drivers, EV and sensors, total loss, motorcycles, choosing the shop.
+    No prices, no free-estimate claim, no certification or EV capability claim (see facts-for-joe.md)."""
+    if lang == "en":
+        ey, h = "Straight answers", "Questions people ask before they call"
+        cards = [
+            ("Paying for it yourself?", "We do not post prices, because every repair is different. Send photos on CarWise for a first look without driving in, or call and ask what your repair will cost before you decide. Veterans and active military: 10% off labor with a military ID."),
+            ("Need your car for work, or drive for a rideshare app?", "Tell us when you call. We talk through the timeline once we know what the car needs, and we can help you get into a rental car if you need one. Coverage depends on your policy."),
+            ("Electric, hybrid, or a newer car with sensors?", "Call and tell us the make, model and year. We will tell you straight whether it is a job for us."),
+            ("Told it may be a total loss?", f'You do not have to decide anything on the spot. Call us with your questions. For cars and motorcycles under 10 years old. <a href="{TL_LINK[lang]}">Total loss help \u2192</a>'),
+            ("Motorcycle down after a crash?", f'We repair newer bikes, under 10 years old, after an accident, and help with your claim. <a href="{M_LINK[lang]}">Motorcycle repair \u2192</a>'),
+            ("Not sure which shop to use?", f'In Connecticut you choose the shop, not the insurance company. We help with your claim, with whatever company you have. <a href="{RGT_LINK[lang]}">Your rights \u2192</a>'),
+        ]
+        more = f'<a href="{SVC_LINK[lang]}">Everything we fix \u2192</a> \u00b7 <a href="{FAQ_LINK[lang]}">More questions and answers \u2192</a>'
+    else:
+        ey, h = "Respuestas claras", "Preguntas que nos hacen antes de llamar"
+        cards = [
+            ("¿Va a pagar usted mismo?", "No publicamos precios, porque cada reparación es distinta. Envíe fotos por CarWise para una primera mirada sin venir al taller, o llame y pregunte cuánto costará su reparación antes de decidir. Veteranos y militares en servicio activo: 10% de descuento en mano de obra con identificación militar."),
+            ("¿Necesita su carro para trabajar, o maneja para una aplicación de viajes?", "Díganos cuando llame. Hablamos el plazo cuando sabemos lo que el carro necesita, y podemos ayudarle a conseguir un carro de alquiler si lo necesita. La cobertura depende de su póliza."),
+            ("¿Eléctrico, híbrido, o un carro nuevo con sensores?", "Llame y díganos la marca, el modelo y el año. Le diremos claramente si es un trabajo para nosotros."),
+            ("¿Le dijeron que puede ser pérdida total?", f'No tiene que decidir nada en el momento. Llámenos con sus preguntas. Para carros y motocicletas de menos de 10 años. <a href="{TL_LINK[lang]}">Ayuda con pérdida total \u2192</a>'),
+            ("¿Su motocicleta tuvo un accidente?", f'Reparamos motocicletas nuevas, de menos de 10 años, después de un accidente, y le ayudamos con su reclamo. <a href="{M_LINK[lang]}">Reparación de motocicletas \u2192</a>'),
+            ("¿No sabe a cuál taller ir?", f'En Connecticut usted elige el taller, no la compañía de seguros. Le ayudamos con su reclamo, con la compañía que usted tenga. <a href="{RGT_LINK[lang]}">Sus derechos \u2192</a>'),
+        ]
+        more = f'<a href="{SVC_LINK[lang]}">Todo lo que reparamos \u2192</a> \u00b7 <a href="{FAQ_LINK[lang]}">Más preguntas y respuestas \u2192</a>'
+    ch = "".join(f'<details class="faq ans"><summary>{a}</summary><div>{b}</div></details>' for a, b in cards)
+    return f"""
+<section class="{sec_cls}" id="{sec_id}"><div class="wrap">
+<p class="eyebrow">{ey}</p><h2>{h}</h2>
+<div class="answers">{ch}</div>
+<p class="note" style="margin-top:22px">{more}</p>
+</div></section>"""
+
+def photo_next(lang):
+    """Replaces the old unconnected message forms. CarWise is the only CTA besides the call button."""
+    if lang == "en":
+        h, p = "Rather not call?", "Send photos of the damage on CarWise from your phone, any time. You do not need to drive in to start. We talk with you during shop hours."
+    else:
+        h, p = "¿Prefiere no llamar?", "Envíe fotos del daño por CarWise desde su teléfono, a cualquier hora. No tiene que venir al taller para empezar. Hablamos con usted en el horario del taller. El sitio de CarWise está en inglés. Si llama, le ayudamos en español."
+    return cw_block(lang, h, p)
+
+
 def lead_block(lang, callout=True, compact=False):
     """Top jobs: insurance claim repairs and total loss help. Calm 24 hour framing. No prices, no storage fees, no process detail."""
     if lang == "en":
@@ -289,6 +367,9 @@ def faq_all(lang):
             ("Can you help with a rental car?", "We can help you get into a rental car if you need one. Coverage and cost depend on your policy."),
             ("Do you speak Spanish?", "Yes. Se habla espa\u00f1ol. This site has a Spanish version of each page, and you can call the shop at (203) 389-6400."),
             ("Where are you, and when are you open?", "465 Derby Ave, West Haven, CT 06516. Monday to Friday, 8:00 AM to 4:30 PM. Phone (203) 389-6400."),
+            ("How much will my repair cost if I pay myself?", "We do not post prices, because every repair is different. Send photos on CarWise for a first look without driving in, or call (203) 389-6400 and ask what your repair will cost before you decide. Veterans and active military get 10% off labor with a military ID."),
+            ("I need my car for work. What happens while it is in the shop?", "Tell us when you call. We talk through the timeline once we know what the car needs, and we can help you get into a rental car if you need one. Coverage and cost depend on your policy."),
+            ("Do you work on electric cars, hybrids or cars with driver-assist sensors?", "Call (203) 389-6400 and tell us the make, model and year. We will tell you straight whether it is a job for us."),
         ]
     return [
         ("\u00bfQu\u00e9 debo hacer despu\u00e9s de un accidente de carro en Connecticut?", "Aseg\u00farese de que todos est\u00e9n bien y llame al 911 si alguien est\u00e1 lastimado. Si es seguro, mu\u00e9vase fuera del tr\u00e1fico, intercambie nombres, tel\u00e9fonos y datos del seguro, y tome fotos de los cuatro lados de cada carro y del da\u00f1o de cerca. Pida a la polic\u00eda el n\u00famero del reporte. Luego ll\u00e1menos al (203) 389-6400, de preferencia dentro de las 24 horas del accidente. Contestamos el tel\u00e9fono de lunes a viernes, de 8:00 a.m. a 4:30 p.m. Le guiamos en los siguientes pasos, incluido su reclamo de seguro."),
@@ -300,6 +381,9 @@ def faq_all(lang):
         ("\u00bfPueden ayudarme con un carro de alquiler?", "Podemos ayudarle a conseguir un carro de alquiler si lo necesita. La cobertura y el costo dependen de su p\u00f3liza."),
         ("\u00bfHablan espa\u00f1ol?", "S\u00ed. Se habla espa\u00f1ol. Este sitio tiene una versi\u00f3n en espa\u00f1ol de cada p\u00e1gina, y puede llamar al taller al (203) 389-6400."),
         ("\u00bfD\u00f3nde est\u00e1n y cu\u00e1ndo abren?", "465 Derby Ave, West Haven, CT 06516. De lunes a viernes, de 8:00 a.m. a 4:30 p.m. Tel\u00e9fono (203) 389-6400."),
+        ("¿Cuánto costará mi reparación si pago yo?", "No publicamos precios, porque cada reparación es distinta. Envíe fotos por CarWise para una primera mirada sin venir al taller, o llame al (203) 389-6400 y pregunte cuánto costará su reparación antes de decidir. Veteranos y militares en servicio activo: 10% de descuento en mano de obra con identificación militar."),
+        ("Necesito mi carro para trabajar. ¿Qué pasa mientras está en el taller?", "Díganos cuando llame. Hablamos el plazo cuando sabemos lo que el carro necesita, y podemos ayudarle a conseguir un carro de alquiler si lo necesita. La cobertura y el costo dependen de su póliza."),
+        ("¿Trabajan con carros eléctricos, híbridos o con sensores de asistencia al conductor?", "Llame al (203) 389-6400 y díganos la marca, el modelo y el año. Le diremos claramente si es un trabajo para nosotros."),
     ]
 
 def faq_schema(items):
@@ -426,10 +510,13 @@ def total_loss_page(lang):
 def shop_schema(lang):
     s = dict(SCHEMA_SHOP)
     s["areaServed"] = [{"@type": "City", "name": "West Haven"}, {"@type": "AdministrativeArea", "name": "New Haven County, CT"}]
-    s["hasOfferCatalog"] = {"@type": "OfferCatalog", "name": "Auto body and collision repair", "itemListElement": [
-        {"@type": "Offer", "itemOffered": {"@type": "Service", "name": n}} for n in
-        ["Insurance claim repairs", "Total loss help (cars and motorcycles under 10 years old)", "Collision repair", "Paint and color matching",
-         "Frame straightening", "Motorcycle accident repair (bikes under 10 years old)"]]}
+    names_en = ["Insurance claim repairs", "Total loss help (cars and motorcycles under 10 years old)", "Collision repair", "Paint and color matching",
+         "Frame straightening", "Motorcycle accident repair (bikes under 10 years old)"]
+    names_es = ["Reparaciones por reclamo de seguro", "Ayuda con p\u00e9rdida total (carros y motocicletas de menos de 10 a\u00f1os)", "Reparaci\u00f3n de colisiones",
+         "Pintura e igualaci\u00f3n de color", "Enderezado de bastidor", "Reparaci\u00f3n de motocicletas despu\u00e9s de un accidente (de menos de 10 a\u00f1os)"]
+    s["hasOfferCatalog"] = {"@type": "OfferCatalog",
+        "name": "Auto body and collision repair" if lang == "en" else "Hojalater\u00eda y reparaci\u00f3n de colisiones",
+        "itemListElement": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": n}} for n in (names_en if lang == "en" else names_es)]}
     s["description"] = ("Family owned auto body and collision repair on Derby Ave in West Haven, CT since 1996." if lang == "en"
         else "Taller de hojalater\u00eda y reparaci\u00f3n de colisiones de familia en Derby Ave, West Haven, CT, desde 1996.")
     s["inLanguage"] = lang
@@ -449,7 +536,7 @@ def write_llms():
         "/services/": "Insurance claim repairs, total loss help, collision repair, paint and frame work.",
         "/auto-body/": "Auto body and collision repair at 465 Derby Ave, West Haven.",
         "/concierge/": "Insurance claim help.",
-        "/intake/": "Start your repair: name, phone and a message.",
+        "/intake/": "Start your repair: call the shop or send photos on CarWise.",
         "/reviews/": "Real Google reviews, quoted exactly.",
         "/contact/": "Phone, address, hours, directions.",
     }
@@ -634,84 +721,40 @@ def page(path, title, desc, h, lead, current, inner, schema=None, noindex=False,
 
 
 def home(lang):
+    """v2: strong first phone screen, four next steps, straight answers, reviews, independence, visit. Repeats removed."""
     pre = pref(lang)
     if lang == "en":
         eyebrow = "West Haven, CT · Family owned"
         h1 = "You are in the right place."
-        lead = "Relax. It was an accident. The owner knows your name and your repair. We work for you, not private equity or shareholders."
+        lead = "Relax. It was an accident. Family owned on Derby Ave since 1996. The owner knows your name and your repair."
         locked = "Auto body. And only Auto Body. For 3 decades.<br>Independent. Your car, your rights, your call."
-        calmer = "Call us and we help from there. If you can, call within 24 hours of the accident. We answer the phone Monday to Friday, 8:00 AM to 4:30 PM."
-        body_guide = """<ol class="guide">
-<li><b>Call us or send photos</b>Start with one tap. We help from there.</li>
-<li><b>We help with your insurance</b>We have your best interest in mind.</li>
-<li><b>We repair your car</b>Then we hand you the keys.</li>
-</ol>"""
-        which = "Which one sounds like you?"
-        d_h, d_p, d_g = "I was just in an accident.", "Take a breath. Here is what to do, how a repair works with us, and your right to choose the shop.", "See what to do next \u2192"
-        p_h, p_p, p_g = "I work with drivers or vehicles.", "Insurance agents, dealers, fleets and tow drivers. One number, a straight conversation.", "Partner info \u2192"
-        how_h = "Here is how we help."
-        fix_h = "Auto body and collision repair"
-        fix_p = "From a scratch to major collision damage, on cars and on motorcycles under 10 years old. Computerized paint matching and frame work at our Derby Ave shop."
-        cards = [
-            ("Collision repair", "From a scratch to major collision damage."),
-            ("Motorcycle accident repair", "Newer bikes, under 10 years old, after an accident. We help with your claim."),
-            ("Paint and color matching", "Computerized paint matching and mixing, so the repair blends with the rest of your car."),
-            ("Frame straightening", "Frame work after a hard hit."),
-        ]
-        more_ab, rights_h = "More about our auto body repair \u2192", "You choose the shop. Not the insurance company."
-        rights_p = "We have your best interest in mind. Your insurance company cannot require you to use a specific repair shop. Call us first, before you decide."
-        law = "You have the right to choose the licensed repair shop where the damage to your motor vehicle will be repaired."
-        rights_btn, drivers_btn = "Know your rights", "Full accident guide"
-        start_here, what_fix, rights_ey, say_ey, how_ey = "Start here", "What we fix", "Your rights in Connecticut", "What drivers say", "How we help"
-        say_h = "What drivers say"
+        chips = ["4.7 stars on Google (228 reviews)", "Help with any insurance company", "Rental car help if you need one", "Photo estimates from your phone", "Se habla espanol"]
+        say_ey, say_h, on_g = "What drivers say", "Real Google reviews, word for word", "on Google"
+        ind_ey, ind_h = "Family owned since 1996", "We work for you, not for an insurance company or shareholders."
+        ind_p = "The owner knows your name and your repair. We help with your claim, with whatever insurance company you have. In Connecticut, you choose the shop."
+        rights_btn = "Your right to choose the shop"
         vet_h, vet_p = "Veterans and active military: 10% off labor", "Show your military ID. The discount applies to labor only."
-        visit_h, follow_h = "Visit or call", "Follow us. Leave a review."
+        visit_h, addr_l, hours_l, phone_l, call_l = "Visit or call", "Address", "Hours", "Phone", "Call"
         t = "New England Collision | Auto Body and Collision Repair, West Haven CT | (203) 389-6400"
         d = "Family owned auto body and collision repair on Derby Ave in West Haven, CT since 1996. The owner knows your name and your repair. 4.7 stars on Google. Call (203) 389-6400. Se habla espanol."
         ot = "New England Collision | You are in the right place."
-        facts = f'<ul class="facts"><li>4.7 stars on Google (228 reviews)</li><li>Se habla espanol</li></ul>'
-        for_d, for_p, on_g, addr_l, hours_l, phone_l, call_l = "For drivers", "For partners", "on Google", "Address", "Hours", "Phone", "Call"
     else:
         eyebrow = "West Haven, CT · De familia"
         h1 = "Esta en el lugar correcto."
-        lead = "Relajese. Fue un accidente. El dueno conoce su nombre y su reparacion. Trabajamos para usted, no para el capital privado ni para accionistas."
+        lead = "Relájese. Fue un accidente. De familia, en Derby Ave, desde 1996. El dueño conoce su nombre y su reparación."
         locked = "Hojalatería. Y solo hojalatería. Por 3 décadas.<br>Independiente. Su carro, sus derechos, su decisión."
-        calmer = "Llámenos y desde ahí le ayudamos. Si puede, llame dentro de las 24 horas del accidente. Contestamos el teléfono de lunes a viernes, de 8:00 a.m. a 4:30 p.m."
-        body_guide = """<ol class="guide">
-<li><b>Llamenos o envie fotos</b>Empiece con un toque. Desde ahí le ayudamos.</li>
-<li><b>Le ayudamos con su seguro</b>Tenemos en mente su mejor interes.</li>
-<li><b>Reparamos su auto</b>Luego le entregamos las llaves.</li>
-</ol>"""
-        which = "Cual le describe a usted?"
-        d_h, d_p, d_g = "Acabo de tener un accidente.", "Respire. Aqu\u00ed ver\u00e1 qu\u00e9 hacer, c\u00f3mo funciona una reparaci\u00f3n con nosotros y cu\u00e1l es su derecho a elegir el taller.", "Vea que hacer ahora \u2192"
-        p_h, p_p, p_g = "Trabajo con conductores o vehiculos.", "Agentes de seguros, concesionarios, flotas y conductores de grua. Un solo numero, una conversacion clara.", "Informacion para socios \u2192"
-        how_h, fix_h = "Asi le ayudamos.", "Hojalateria y reparacion de colisiones"
-        fix_p = "Desde un rayon hasta un choque mayor, en carros y en motocicletas de menos de 10 a\u00f1os. Igualacion computarizada de pintura y trabajo de bastidor en nuestro taller de Derby Ave."
-        cards = [
-            ("Reparacion de colisiones", "Desde un rayon hasta un choque mayor."),
-            ("Reparacion de motocicletas", "Motocicletas nuevas, de menos de 10 a\u00f1os, despues de un accidente. Le ayudamos con su reclamo."),
-            ("Pintura e igualacion de color", "Igualacion y mezcla computarizada de pintura, para que la reparacion se integre con el resto del auto."),
-            ("Enderezado de bastidor", "Trabajo de bastidor despues de un golpe fuerte."),
-        ]
-        more_ab, rights_h = "Mas sobre nuestra hojalateria \u2192", "Usted elige el taller. No la compania de seguros."
-        rights_p = "Tenemos en mente su mejor interes. Su compania de seguros no puede exigirle que use un taller especifico. Llamenos primero, antes de decidir."
-        law = "Tiene derecho a elegir el taller de reparacion con licencia donde se reparara el dano de su vehiculo de motor."
-        rights_btn, start_here, what_fix = "Conozca sus derechos", "Empiece aqui", "Que reparamos"
-        rights_ey, say_ey, how_ey, say_h = "Sus derechos en Connecticut", "Lo que dicen los conductores", "Como le ayudamos", "Lo que dicen los conductores"
+        chips = ["4.7 estrellas en Google (228 reseñas)", "Ayuda con cualquier compañía de seguros", "Ayuda con carro de alquiler si lo necesita", "Estimados con fotos desde su teléfono", "Se habla español"]
+        say_ey, say_h, on_g = "Lo que dicen los conductores", "Reseñas reales de Google, palabra por palabra", "en Google"
+        ind_ey, ind_h = "De familia, desde 1996", "Trabajamos para usted, no para una compañía de seguros ni para accionistas."
+        ind_p = "El dueño conoce su nombre y su reparación. Le ayudamos con su reclamo, con la compañía de seguros que usted tenga. En Connecticut, usted elige el taller."
+        rights_btn = "Su derecho a elegir el taller"
         vet_h, vet_p = "Veteranos y militares en servicio activo: 10% de descuento en mano de obra", "Presente su identificacion militar. El descuento aplica solo a la mano de obra."
-        visit_h, follow_h = "Visitenos o llame", "Siganos. Dejenos una resena."
+        visit_h, addr_l, hours_l, phone_l, call_l = "Visitenos o llame", "Direccion", "Horario", "Telefono", "Llamar"
         t = "New England Collision | Hojalateria y colisiones, West Haven CT | (203) 389-6400"
         d = "Taller de hojalateria y colisiones de familia, en Derby Ave, West Haven, CT, desde 1996. El dueno conoce su nombre y su reparacion. 4.7 estrellas en Google. Llame al (203) 389-6400. Se habla espanol."
         ot = "New England Collision | Esta en el lugar correcto."
-        facts = f'<ul class="facts"><li>4.7 estrellas en Google (228 resenas)</li><li>Se habla espanol</li></ul>'
-        for_d, for_p, on_g, addr_l, hours_l, phone_l, call_l = "Para conductores", "Para socios", "en Google", "Direccion", "Horario", "Telefono", "Llamar"
-
     path = "/" if lang == "en" else "/es/"
-    drv = (pre + "/for-drivers/") if pre else "/for-drivers/"
-    prt = (pre + "/partners/") if pre else "/partners/"
-    ab = (pre + "/auto-body/") if pre else "/auto-body/"
-    rgt = (pre + "/know-your-rights/") if pre else "/know-your-rights/"
-    card_html = "".join(f'<li><b>{h_}.</b> {c}</li>' for h_, c in cards)
+    chip_html = "".join(f"<li>{c}</li>" for c in chips)
     dir_l = UI[lang]["directions"]
     body = f"""
 <section class="hero dark"><div class="wrap">
@@ -719,33 +762,25 @@ def home(lang):
 <p class="eyebrow">{eyebrow}</p>
 <h1>{h1}</h1>
 <p class="lead">{lead}</p>
-<p class="locked">{locked}</p>
 <div class="btns">{call_btn(lang, "btn btn-red")}{carwise_btn(lang, cls="btn btn-line")}</div>
-<p class="calm">{calmer}</p>
-{facts}
+<ul class="facts chips">{chip_html}</ul>
+<p class="locked">{locked}</p>
 {partner_line(lang)}
 </div>
 <img class="logo" src="/assets/nec-logo-round-480.webp" width="480" height="480" alt="New England Collision round logo: Relax. It was an accident. New Haven, CT, 1996" fetchpriority="high">
 </div></section>
-{lead_block(lang)}
-{independent_block(lang)}
+{next_steps(lang, btns=False)}
+{answers_block(lang)}
 <section><div class="wrap">
-<p class="eyebrow">{start_here}</p><h2>{which}</h2>
-<div class="grid g2">
-<a class="path" href="{drv}"><p class="eyebrow">{for_d}</p><h3>{d_h}</h3><p>{d_p}</p><span class="go">{d_g}</span></a>
-<a class="path" href="{prt}"><p class="eyebrow">{for_p}</p><h3>{p_h}</h3><p>{p_p}</p><span class="go">{p_g}</span></a>
-</div></div></section>
-<section class="alt"><div class="wrap">
-<p class="eyebrow">{what_fix}</p><h2>{fix_h}</h2>
-<p>{fix_p}</p>
-<ul class="ticks">{card_html}</ul>
-<p style="margin-top:18px"><a href="{ab}">{more_ab}</a></p>
-</div></section>
-<section class="alt"><div class="wrap">
 <p class="eyebrow">{say_ey}</p><h2>{say_h}</h2>
 <div class="rate"><b>4.7</b><div><div class="stars" aria-hidden="true">*****</div><div>{on_g}</div></div></div>
 <div class="grid g3">{review_block(lang)}</div>
 {reviews_cta(lang)}
+</div></section>
+<section class="alt" id="independent"><div class="wrap">
+<p class="eyebrow">{ind_ey}</p><h2>{ind_h}</h2>
+<p>{ind_p}</p>
+<div class="btns">{call_btn(lang, "btn btn-red")}<a class="btn btn-out" href="{RGT_LINK[lang]}">{rights_btn}</a></div>
 </div></section>
 <section><div class="wrap"><div class="grid g2">
 <div class="vet"><h3>{vet_h}</h3><p style="margin:0">{vet_p}</p></div>
@@ -778,12 +813,12 @@ def drivers(lang):
         ready = "Have ready if you can: your insurance company, a claim number if you have one, and photos of the damage."
         next_h = "What happens next"
         steps = [
-            ("You call our shop or send photos", f"Call {PHONE}, or start a photo estimate on CarWise."),
+            ("You call our shop or send photos", f"Call {PHONE}, or send photos on CarWise from your phone, any time. You do not need to drive in to start."),
             ("We help with your insurance claim", "We have your best interest in mind. You are not doing it alone. We still help with the claim, with whatever company you have."),
-            ("We look at the car", "Photos are a first look. Some damage only shows up once the car is at the shop."),
+            ("We look at the car", "Photos are a first look. Some damage only shows up once the car is at the shop. Insurance inspections are done inside our shop."),
             ("We help you into a rental car if needed", "Coverage and cost depend on your policy."),
             ("We repair your car", "Collision repair, computerized paint matching and frame work at our shop."),
-            ("You pick up your car", "We hand you the keys."),
+            ("You pick up your car", "Every repair is different, so we talk through the timeline with you once we know what the car needs. Then we hand you the keys."),
         ]
         run_h, run_ey = "Questions that come up, and what to know.", "You are allowed to choose"
         rows = [
@@ -818,12 +853,12 @@ def drivers(lang):
         ready = "Si puede, tenga a la mano: su compania de seguros, el numero de reclamo si ya lo tiene, y fotos del dano."
         next_h = "Que sigue"
         steps = [
-            ("Usted llama a nuestro taller o envia fotos", f"Llame al {PHONE}, o comience un estimado con fotos en CarWise."),
+            ("Usted llama a nuestro taller o envía fotos", f"Llame al {PHONE}, o envíe fotos por CarWise desde su teléfono, a cualquier hora. No tiene que venir al taller para empezar."),
             ("Le ayudamos con su reclamo de seguro", "Tenemos en mente su mejor interes. No lo hace solo o sola. Aun asi le ayudamos con el reclamo, con la compania que usted tenga."),
-            ("Revisamos el auto", "Las fotos son una primera mirada. Algunos danos solo se ven cuando el auto esta en el taller."),
+            ("Revisamos el carro", "Las fotos son una primera mirada. Algunos daños solo se ven cuando el carro está en el taller. Las inspecciones del seguro se hacen dentro de nuestro taller."),
             ("Le ayudamos con un auto de alquiler si lo necesita", "La cobertura y el costo dependen de su poliza."),
             ("Reparamos su auto", "Reparacion de colisiones, igualacion computarizada de pintura y trabajo de bastidor en nuestro taller."),
-            ("Usted recoge su auto", "Le entregamos las llaves."),
+            ("Usted recoge su carro", "Cada reparación es distinta, así que hablamos el plazo con usted cuando sabemos lo que el carro necesita. Luego le entregamos las llaves."),
         ]
         run_h, run_ey = "Preguntas que surgen, y lo que debe saber.", "Usted puede elegir"
         rows = [
@@ -861,7 +896,7 @@ def drivers(lang):
 <div class="card"><h3>{unsafe_h}</h3><p>{unsafe_p}</p><div class="btns">{call_btn(lang, "btn btn-red")}</div></div></div></div></section>
 <section id="next"><div class="wrap"><p class="eyebrow">{simple}</p><h2>{next_h}</h2>
 <ol class="steps">{steps_h}</ol></div></section>
-{lead_block(lang, callout=False, compact=True)}
+{answers_block(lang, sec_cls="", sec_id="answers")}
 {independent_block(lang)}
 <section class="alt"><div class="wrap"><p class="eyebrow">{run_ey}</p><h2>{run_h}</h2>
 <div class="runaround">{rows_h}</div>
@@ -922,8 +957,7 @@ def partners(lang):
 <h2>{tell_h}</h2>
 <ul class="ticks">{tell_h_l}</ul></div>
 <div>{cw_block(lang, cw_h, cw_p)}</div></div></div></section>
-<section class="alt"><div class="wrap"><h2>{note_h}</h2>{unwired_form(lang, "partner-"+lang)}
-<p class="note" style="margin-top:14px">{note}</p></div></section>"""
+<section class="alt"><div class="wrap"><p class="note" style="margin:0">{note}</p></div></section>"""
     page(path, title, desc, h, lead, "/partners/", inner, crumbs_name=crumbs, lang=lang)
 
 def autobody(lang):
@@ -984,6 +1018,7 @@ def services(lang):
             ("Collision repair", "From the smallest scratch to major collision damage."),
             ("Paint and color matching", "Computerized paint matching and mixing."),
             ("Frame straightening", "Frame work after a hard hit."),
+            ("Headlight buffing", "Hazy or yellowed headlights. Walk-ins welcome, Monday to Friday, 8:00 AM to 4:30 PM."),
         ]
         more = f'<a href="{pref(lang)+"/auto-body/" if pref(lang) else "/auto-body/"}">Read more about our auto body repair</a> · <a href="{pref(lang)+"/intake/" if pref(lang) else "/intake/"}">Start your repair</a>'
         crumbs = "Services"
@@ -998,6 +1033,7 @@ def services(lang):
             ("Reparacion de colisiones", "Desde el rayon mas pequeno hasta un choque mayor."),
             ("Pintura e igualacion de color", "Igualacion y mezcla computarizada de pintura."),
             ("Enderezado de bastidor", "Trabajo de bastidor despues de un golpe fuerte."),
+            ("Pulido de faros", "Faros opacos o amarillentos. Puede venir sin cita, de lunes a viernes, de 8:00 a.m. a 4:30 p.m."),
         ]
         more = '<a href="/es/auto-body/">Mas sobre nuestra hojalateria</a> · <a href="/es/intake/">Comience su reparacion</a>'
         crumbs = "Servicios"
@@ -1006,7 +1042,8 @@ def services(lang):
     inner = f"""<section><div class="wrap"><p>{intro}</p>
 <div class="grid g2">{card_h}</div>
 <div class="btns">{call_btn(lang, "btn btn-red")}{carwise_btn(lang, cls="btn btn-out")}</div>
-<p class="note" style="margin-top:16px">{more}</p></div></section>"""
+<p class="note" style="margin-top:16px">{more}</p></div></section>
+{answers_block(lang)}"""
     page(path, title, desc, h, lead, "/services/", inner, crumbs_name=crumbs, lang=lang)
 
 def concierge(lang):
@@ -1109,7 +1146,7 @@ def intake(lang):
 <div class="btns">{call_btn(lang, "btn btn-red")}{carwise_btn(lang, cls="btn btn-out")}</div></div>
 <div class="card"><h3>{ready_h}</h3><ul class="ticks">{ticks_h}</ul>
 <p class="note" style="margin-top:12px">{unsafe}</p></div></div></div></section>
-<section class="alt"><div class="wrap"><h2>{msg}</h2>{unwired_form(lang, "intake-"+lang)}</div></section>"""
+{next_steps(lang, sec_cls="alt", sec_id="next")}"""
     page(path, title, desc, h, lead, "/services/", inner, crumbs_name=crumbs, lang=lang)
 
 def contact(lang):
@@ -1130,7 +1167,8 @@ def contact(lang):
 <dl class="visit"><dt>{labels[0]}</dt><dd><a href="{TEL}">{PHONE}</a></dd><dt>{labels[1]}</dt><dd>{ADDR}</dd><dt>{labels[2]}</dt><dd>{UI[lang]["hours"]}</dd><dt>{labels[3]}</dt><dd>{lang_v}</dd></dl>
 <div class="btns">{call_btn(lang, "btn btn-red")}<a class="btn btn-out" href="{MAPS}" rel="noopener" target="_blank">{UI[lang]["directions"]}</a>{carwise_btn(lang, cls="btn btn-dark")}</div>
 <h3 style="margin-top:28px">{follow}</h3>{social_list(lang)}</div>
-<div><h2>{send}</h2>{unwired_form(lang, "contact-"+lang)}</div></div></div></section>"""
+<div>{photo_next(lang)}</div></div></div></section>
+{next_steps(lang, sec_cls="alt", sec_id="next")}"""
     schema = {"@context": "https://schema.org", "@type": "ContactPage", "mainEntity": {"@id": DOMAIN + "/#shop"}} if lang=="en" else None
     page(path, title, desc, h, lead, "/contact/", inner, schema, crumbs_name=crumbs, lang=lang)
 
