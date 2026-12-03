@@ -282,7 +282,7 @@ def answers_block(lang, sec_cls="alt", sec_id="answers"):
         cards = [
             ("Paying for it yourself?", "We do not post prices, because every repair is different. Send photos on CarWise for a first look without driving in, or call and ask what your repair will cost before you decide. Veterans and active military: 10% off labor with a military ID."),
             ("Need your car for work, or drive for a rideshare app?", "Tell us when you call. We talk through the timeline once we know what the car needs, and we can help you get into a rental car if you need one. Coverage depends on your policy."),
-            ("Electric, hybrid, or a newer car with sensors?", "We repair EVs and hybrids in house. Sensor and camera calibration is done through a trusted partner."),
+            ("Electric, hybrid, or a newer car with sensors?", "We repair EVs and hybrids in house. Driver-assist systems (ADAS) are handled through a partner."),
             ("Told it may be a total loss?", f'What matters first is a fair valuation of your car. You can ask your insurance company how they valued it, and take the time you need with your questions. For cars and motorcycles under 10 years old. <a href="{TL_LINK[lang]}">Total loss help \u2192</a>'),
             ("Motorcycle down after a crash?", f'We repair newer bikes, under 10 years old, after an accident. We work with your insurance company on the repair. <a href="{M_LINK[lang]}">Motorcycle repair \u2192</a>'),
             ("Not sure which shop to use?", f'In Connecticut you choose the shop. We work with your insurance company on the repair. <a href="{RGT_LINK[lang]}">Your rights \u2192</a>'),
@@ -293,7 +293,7 @@ def answers_block(lang, sec_cls="alt", sec_id="answers"):
         cards = [
             ("¿Va a pagar usted mismo?", "No publicamos precios, porque cada reparación es distinta. Envíe fotos por CarWise para una primera mirada sin venir al taller, o llame y pregunte cuánto costará su reparación antes de decidir. Veteranos y militares en servicio activo: 10% de descuento en mano de obra con identificación militar."),
             ("¿Necesita su carro para trabajar, o maneja para una aplicación de viajes?", "Díganos cuando llame. Hablamos del plazo cuando sabemos lo que el carro necesita, y podemos ayudarle a conseguir un carro de alquiler si lo necesita. La cobertura depende de su póliza."),
-            ("¿Eléctrico, híbrido, o un carro nuevo con sensores?", "Reparamos vehículos eléctricos e híbridos en el taller. La calibración de sensores y cámaras se hace a través de un socio de confianza."),
+            ("¿Eléctrico, híbrido, o un carro nuevo con sensores?", "Reparamos vehículos eléctricos e híbridos en el taller. Los sistemas de asistencia al conductor (ADAS) se manejan a través de un socio."),
             ("¿Le dijeron que puede ser pérdida total?", f'Lo primero es una valoración justa de su carro. Puede preguntarle a su compañía de seguros cómo lo valoró, y tomarse el tiempo que necesite con sus preguntas. Para carros y motocicletas de menos de 10 años. <a href="{TL_LINK[lang]}">Ayuda con pérdida total \u2192</a>'),
             ("¿Su motocicleta tuvo un accidente?", f'Reparamos motocicletas nuevas, de menos de 10 años, después de un accidente. Trabajamos con su compañía de seguros en la reparación. <a href="{M_LINK[lang]}">Reparación de motocicletas \u2192</a>'),
             ("¿No sabe a cuál taller ir?", f'En Connecticut usted elige el taller. Trabajamos con su compañía de seguros en la reparación. <a href="{RGT_LINK[lang]}">Sus derechos \u2192</a>'),
@@ -369,7 +369,7 @@ def faq_all(lang):
             ("Where are you, and when are you open?", "465 Derby Ave, West Haven, CT 06516. Monday to Friday, 8:00 AM to 4:30 PM. Phone (203) 389-6400."),
             ("How much will my repair cost if I pay myself?", "We do not post prices, because every repair is different. Send photos on CarWise for a first look without driving in, or call (203) 389-6400 and ask what your repair will cost before you decide. Veterans and active military get 10% off labor with a military ID."),
             ("I need my car for work. What happens while it is in the shop?", "Tell us when you call. We talk through the timeline once we know what the car needs, and we can help you get into a rental car if you need one. Coverage and cost depend on your policy."),
-            ("Do you work on electric cars, hybrids or cars with driver-assist sensors?", "We repair EVs and hybrids in house. Sensor and camera calibration is done through a trusted partner."),
+            ("Do you work on electric cars, hybrids or cars with driver-assist sensors?", "We repair EVs and hybrids in house. Driver-assist systems (ADAS) are handled through a partner."),
         ]
     return [
         ("\u00bfQu\u00e9 debo hacer despu\u00e9s de un accidente de carro en Connecticut?", "Aseg\u00farese de que todos est\u00e9n bien y llame al 911 si alguien est\u00e1 lastimado. Si es seguro, mu\u00e9vase fuera del tr\u00e1fico, intercambie nombres, tel\u00e9fonos y datos del seguro, y tome fotos de los cuatro lados de cada carro y del da\u00f1o de cerca. Pida a la polic\u00eda el n\u00famero del reporte. Luego ll\u00e1menos al (203) 389-6400, de preferencia dentro de las 24 horas del accidente. Contestamos el tel\u00e9fono de lunes a viernes, de 8:00 a.m. a 4:30 p.m. Le guiamos en los siguientes pasos. Trabajamos con su compañía de seguros en la reparación."),
@@ -383,7 +383,7 @@ def faq_all(lang):
         ("\u00bfD\u00f3nde est\u00e1n y cu\u00e1ndo abren?", "465 Derby Ave, West Haven, CT 06516. De lunes a viernes, de 8:00 a.m. a 4:30 p.m. Tel\u00e9fono (203) 389-6400."),
         ("¿Cuánto costará mi reparación si pago yo?", "No publicamos precios, porque cada reparación es distinta. Envíe fotos por CarWise para una primera mirada sin venir al taller, o llame al (203) 389-6400 y pregunte cuánto costará su reparación antes de decidir. Veteranos y militares en servicio activo: 10% de descuento en mano de obra con identificación militar."),
         ("Necesito mi carro para trabajar. ¿Qué pasa mientras está en el taller?", "Díganos cuando llame. Hablamos del plazo cuando sabemos lo que el carro necesita, y podemos ayudarle a conseguir un carro de alquiler si lo necesita. La cobertura y el costo dependen de su póliza."),
-        ("¿Trabajan con carros eléctricos, híbridos o con sensores de asistencia al conductor?", "Reparamos vehículos eléctricos e híbridos en el taller. La calibración de sensores y cámaras se hace a través de un socio de confianza."),
+        ("¿Trabajan con carros eléctricos, híbridos o con sensores de asistencia al conductor?", "Reparamos vehículos eléctricos e híbridos en el taller. Los sistemas de asistencia al conductor (ADAS) se manejan a través de un socio."),
     ]
 
 def faq_schema(items):
@@ -1019,7 +1019,7 @@ def services(lang):
             ("Paint and color matching", "Computerized paint matching and mixing."),
             ("Frame straightening", "Frame work after a hard hit."),
             ("EVs and hybrids", "We repair EVs and hybrids in house."),
-            ("Sensors and cameras", "Sensor and camera calibration is done through a trusted partner."),
+            ("Driver-assist systems (ADAS)", "Driver-assist systems (ADAS) are handled through a partner."),
             ("Headlight buffing", "Hazy or yellowed headlights. Walk-ins welcome, Monday to Friday, 8:00 AM to 4:30 PM."),
         ]
         more = f'<a href="{pref(lang)+"/auto-body/" if pref(lang) else "/auto-body/"}">Read more about our auto body repair</a> · <a href="{pref(lang)+"/intake/" if pref(lang) else "/intake/"}">Start your repair</a>'
@@ -1036,7 +1036,7 @@ def services(lang):
             ("Pintura e igualacion de color", "Igualacion y mezcla computarizada de pintura."),
             ("Enderezado de bastidor", "Trabajo de bastidor despues de un golpe fuerte."),
             ("Eléctricos e híbridos", "Reparamos vehículos eléctricos e híbridos en el taller."),
-            ("Sensores y cámaras", "La calibración de sensores y cámaras se hace a través de un socio de confianza."),
+            ("Sistemas de asistencia al conductor (ADAS)", "Los sistemas de asistencia al conductor (ADAS) se manejan a través de un socio."),
             ("Pulido de faros", "Faros opacos o amarillentos. Puede venir sin cita, de lunes a viernes, de 8:00 a.m. a 4:30 p.m."),
         ]
         more = '<a href="/es/auto-body/">Mas sobre nuestra hojalateria</a> · <a href="/es/intake/">Comience su reparacion</a>'
